@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>雪梨攻略</title>
-<meta name="claude:search" content="雪梨旅遊攻略單頁：私心推薦的澳洲超市零食清單與熱門伴手禮整理，並介紹 Coles 與 Woolworths 兩大超市的店型。上方是雪梨港灣歌劇院與港灣大橋的插畫，下方以分頁切換零食與伴手禮，每張卡片有包裝色塊或商品照片、品牌、描述與註記。類似旅遊部落格的購物清單或必買清單。">
+<meta name="claude:search" content="雪梨旅遊攻略單頁：私心推薦的澳洲超市零食清單與熱門伴手禮整理，並附上 Coles 與 Woolworths 兩大超市店型的小提醒。商品照片去背後浮在品牌色底上。上方是雪梨港灣歌劇院與港灣大橋的插畫，下方以分頁切換零食與伴手禮，每張卡片有包裝色塊或商品照片、品牌、描述與註記。類似旅遊部落格的購物清單或必買清單。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
@@ -37,12 +37,12 @@ button{font:inherit;color:inherit}
 header{position:relative;background:linear-gradient(#ffd9b8,#ffe9d6 55%,#f6efe6);color:#102331;overflow:hidden}
 :root[data-theme=dark] header{background:linear-gradient(#1b2a4a,#3b3a63 55%,#5a4a6a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) header{background:linear-gradient(#1b2a4a,#3b3a63 55%,#5a4a6a)}}
-.intro{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,20px) 0}
-.intro h1{margin:0;font:900 clamp(40px,8vw,72px)/1.05 "Noto Sans TC",sans-serif;letter-spacing:.04em;color:var(--sea)}
-.intro p{margin:14px 0 0;max-width:30em;font-size:17px;color:#3e4f5b}
+.intro{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,44px) max(5vw,20px) 0}
+.intro h1{margin:0;font:900 clamp(34px,5vw,52px)/1.05 "Noto Sans TC",sans-serif;letter-spacing:.04em;color:var(--sea)}
+.intro p{margin:8px 0 0;max-width:30em;font-size:16px;color:#3e4f5b}
 :root[data-theme=dark] .intro h1{color:#fff}:root[data-theme=dark] .intro p{color:#e1d9ea}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .intro h1{color:#fff}:root:not([data-theme=light]) .intro p{color:#e1d9ea}}
-.scene{display:block;width:100%;height:clamp(200px,34vw,400px);margin-top:-10px}
+.scene{display:block;width:100%;height:clamp(120px,17vw,210px);margin-top:4px}
 
 /* ---------- tabs ---------- */
 nav{position:sticky;top:0;z-index:20;background:var(--sea);padding:10px max(5vw,16px)}
@@ -64,13 +64,17 @@ main{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 6
 /* ---------- card ---------- */
 .card{display:flex;flex-direction:column;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 1px 2px rgba(16,35,49,.06),0 10px 30px rgba(16,35,49,.08);transition:transform .25s,box-shadow .25s}
 @media(hover:hover){.card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(16,35,49,.08),0 18px 40px rgba(16,35,49,.14)}}
-.media{position:relative;border-bottom:1px solid var(--line)}
+.media{position:relative}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:3/2}
 .slides::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:start;position:relative;cursor:zoom-in;border:0;padding:0;background:none}
-.slide:has(img){background:#fff}
-.slide img{width:100%;height:100%;object-fit:contain;padding:6%}
-.slide img.full{object-fit:cover;padding:0}
+.slide:has(img){background:color-mix(in srgb,var(--c) 14%,var(--card));overflow:hidden}
+.slide:has(img)::before{content:"";position:absolute;left:50%;top:54%;width:62%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:color-mix(in srgb,var(--c) 22%,var(--card))}
+.slide:has(img)::after{content:"";position:absolute;left:50%;bottom:9%;width:46%;height:7%;border-radius:50%;transform:translateX(-50%);background:rgba(0,0,0,.14);filter:blur(6px)}
+.slide img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;padding:9% 12% 13%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18));transform:rotate(-3deg);transition:transform .35s cubic-bezier(.3,.7,.3,1.3)}
+@media(hover:hover){.card:hover .slide img{transform:rotate(0) scale(1.05) translateY(-4px)}}
+.slide:has(img.full)::before,.slide:has(img.full)::after{display:none}
+.slide img.full{object-fit:cover;padding:0;filter:none;transform:none}
 
 /* packaging-colour cover, shown until a photo exists */
 .cover{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px;background:var(--c);color:var(--t,#fff);overflow:hidden;text-align:left}
@@ -103,23 +107,19 @@ main{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 6
 .note strong{display:block;font-size:13px;margin-bottom:2px}
 
 
-/* ---------- where to buy ---------- */
-.shops{margin-bottom:clamp(32px,5vw,56px)}
-.shops h2{margin:0 0 6px;font:900 clamp(24px,3.4vw,32px)/1.2 "Noto Sans TC",sans-serif}
-.shops>p{margin:0 0 18px;color:var(--soft);max-width:44em}
-.chains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.chain{background:var(--sea-2);border-radius:18px;padding:18px 20px}
-.chain h3{margin:0;font:800 24px/1.2 "Outfit",sans-serif;color:var(--b)}
-.chain h3 small{font:500 14px "Noto Sans TC",sans-serif;color:var(--soft);margin-left:8px}
-.chain ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
-.chain li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;font-size:15px;line-height:1.55}
-.chain li b{font-family:"Outfit",sans-serif;color:var(--ink)}
-.chain li span{color:var(--soft)}
-.chain li.x b{color:var(--faint);text-decoration:line-through}
-.tips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
-.tips li{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
-.tips li b{color:var(--ink)}
-@media(max-width:600px){.chain{padding:14px 16px}.chain li{grid-template-columns:1fr;gap:0}.chain h3{font-size:20px}.shops>p{font-size:14px}}
+/* ---------- where to buy (compact reminder) ---------- */
+.shops{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-bottom:clamp(24px,4vw,40px);padding:14px 18px;border-radius:16px;background:var(--sea-2);font-size:15px;line-height:1.5}
+.shops>p{margin:0;flex:1 1 100%;color:var(--soft)}
+.shops>p b{color:var(--ink)}
+.chain{display:flex;align-items:center;gap:10px}
+.chain>span:last-child{color:var(--soft)}
+.chain>span:last-child b{color:var(--ink);font-weight:600}
+.logo{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px;border-radius:7px;color:#fff;font:800 18px/1 "Outfit",sans-serif;letter-spacing:-.01em;flex:none}
+.logo.coles{background:#e01a22;font-size:20px}
+.logo.woolies{background:#178841;font-size:17px}
+.logo svg{width:16px;height:16px}
+.shops small{flex:1 1 100%;font-size:13px;color:var(--faint)}
+@media(max-width:600px){.shops{font-size:14px;padding:12px 14px;gap:8px}.chain{flex:1 1 100%}.logo{height:26px;padding:0 9px;font-size:14px!important;width:8.4em;justify-content:center}.logo svg{width:13px;height:13px}}
 
 /* ---------- gifts empty state ---------- */
 .ghost{border:2px dashed var(--line);border-radius:22px;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--faint);background:var(--bg)}
@@ -131,7 +131,8 @@ footer{background:var(--sea);color:#cfe2ec;text-align:center;padding:28px 16px c
 /* ---------- lightbox ---------- */
 .lb{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:rgba(6,14,20,.92);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .lb.open{opacity:1;visibility:visible}
-.lb img{max-width:min(92vw,960px);max-height:76vh;border-radius:14px;object-fit:contain}
+.lb img{max-width:min(92vw,720px);max-height:72vh;object-fit:contain;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))}
+.lb img.full{border-radius:14px;filter:none}
 .lb .cover{position:relative;inset:auto;width:min(86vw,560px);aspect-ratio:4/3;border-radius:18px}
 .lb p{margin:0;color:#e8edf0;font-size:15px;text-align:center;max-width:40em}
 .lbb{position:absolute;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:24px;cursor:pointer}
@@ -142,8 +143,8 @@ footer{background:var(--sea);color:#cfe2ec;text-align:center;padding:28px 16px c
 
 /* phone: compact row cards, image left, text right */
 @media(max-width:600px){
-  .scene{height:150px}
-  .intro{padding-top:24px}
+  .scene{height:96px;margin-top:-6px}
+  .intro{padding-top:20px}
   .intro p{font-size:15px;margin-top:8px}
   main{padding-top:20px}
   .lede{margin-bottom:16px}
@@ -152,8 +153,8 @@ footer{background:var(--sea);color:#cfe2ec;text-align:center;padding:28px 16px c
   .grid{gap:12px}
   .card{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:start;border-radius:16px}
   .media{padding:12px 0 12px 12px;border:0}
-  .slides{aspect-ratio:1;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
-  .slide img{padding:4%}
+  .slides{aspect-ratio:1;border-radius:12px}
+  .slide img{padding:10% 10% 14%}
   .cover{padding:10px}
   .cover::after,.cover .vl,.cover .id{display:none}
   .cover{justify-content:flex-start}
@@ -182,7 +183,7 @@ footer{background:var(--sea);color:#cfe2ec;text-align:center;padding:28px 16px c
 <header>
   <div class="intro">
     <h1>雪梨攻略</h1>
-    <p>逛 Coles、Woolworths 時打開這頁：我私心最愛的澳洲零食，和帶回台灣送人的伴手禮。</p>
+    <p>澳洲超市零食・私心推薦清單</p>
   </div>
   <svg class="scene" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-label="雪梨港灣插畫：港灣大橋與歌劇院" role="img">
     <defs>
@@ -254,36 +255,16 @@ footer{background:var(--sea);color:#cfe2ec;text-align:center;padding:28px 16px c
 </nav>
 
 <main>
-  <section class="shops" aria-labelledby="shops-h">
-    <h2 id="shops-h">去哪買：Coles &amp; Woolworths</h2>
-    <p>澳洲兩大連鎖超市，下面的零食兩間幾乎都買得到（Coles 自有品牌像 Lamington Fingers 就只有 Coles 有）。兩間都有不同店型，大小和品項差很多：</p>
-    <div class="chains">
-      <div class="chain" style="--b:#e01a22">
-        <h3>Coles<small>紅色招牌</small></h3>
-        <ul>
-          <li><b>Coles</b><span>標準大型超市，品項最齊，購物中心裡常見。大包裝、多入盒裝來這找。</span></li>
-          <li><b>Coles Local</b><span>城市社區型小店，偏熟食、生鮮和精緻食品，零食品項比較少。</span></li>
-          <li class="x"><b>Coles Express</b><span>以前加油站的便利店，現在已改名 Reddy Express，不是 Coles 超市，別跑錯。</span></li>
-        </ul>
-      </div>
-      <div class="chain" style="--b:#178841">
-        <h3>Woolworths<small>綠色招牌，當地人叫 Woolies</small></h3>
-        <ul>
-          <li><b>Woolworths</b><span>標準大型超市，品項最齊，跟 Coles 一樣適合一次買齊。</span></li>
-          <li><b>Woolworths Metro</b><span>市中心、車站附近的小型店，營業時間長、方便補貨，但品項少、價格可能略高。</span></li>
-        </ul>
-      </div>
-    </div>
-    <ul class="tips">
-      <li><b>每週三</b>換新一週特價，找黃色 1/2 Price 標籤</li>
-      <li><b>購物袋要錢</b>，記得自備</li>
-      <li><b>想一次買齊</b>就去大型店，小店常缺貨</li>
-    </ul>
+  <section class="shops" aria-label="去哪買">
+    <p><b>去哪買？</b>兩大超市 Coles、Woolworths 都有。大型店品項最齊；小型店多在市區或車站旁，營業時間長但零食比較少。</p>
+    <div class="chain"><span class="logo coles" role="img" aria-label="Coles">coles</span><span>大型 <b>Coles</b>・小型 <b>Coles Local</b></span></div>
+    <div class="chain"><span class="logo woolies" role="img" aria-label="Woolworths"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.2C6.6 1.4 3.5 1.8 2.4 4.2 1.3 6.8 2.6 11 5 13.6c1.1 1.2 2 1.2 3 .5 1 .7 1.9.7 3-.5 2.4-2.6 3.7-6.8 2.6-9.4C12.5 1.8 9.4 1.4 8 3.2Z" fill="#fff"/><path d="M8 3.4c.2-1.3 1-2.2 2.2-2.6" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>woolworths</span><span>大型 <b>Woolworths</b>・小型 <b>Woolworths Metro</b></span></div>
+    <small>每週三換特價，找 1/2 Price 標籤；購物袋要自備。</small>
   </section>
   <section class="panel" id="snacks" role="tabpanel" aria-labelledby="t-snacks">
     <div class="lede">
       <h2>私心推薦零食</h2>
-      <p>都是超市就買得到的，口味偶爾會換，看到就抓吧。點照片可以放大。</p>
+      <p>口味偶爾會換，看到喜歡的就抓吧。點照片可以放大。</p>
     </div>
     <div class="grid" id="g-snacks"></div>
     <p class="more">後續零食組別持續新增中</p>
@@ -313,7 +294,7 @@ footer{background:var(--sea);color:#cfe2ec;text-align:center;padding:28px 16px c
 /* 照片：放進 images/ 資料夾，以編號命名，例如 images/IMG_0535.jpg
    （.jpeg / .png / .webp 也可以，大小寫皆可）。沒有照片時顯示包裝色塊。 */
 const DIR = 'images/';
-const EXTS = ['jpg','jpeg','png','webp','JPG','JPEG','PNG'];
+const EXTS = ['webp','png','jpg','jpeg','JPG','JPEG','PNG'];
 
 /* 新增零食：在陣列最後加一筆。
    c = 色塊底色（約略包裝色），t = 色塊文字色（淺底時填深色）
@@ -401,6 +382,7 @@ const fill = (el, item, im) => {
 const card = (item) => {
   const el = document.createElement('article');
   el.className = 'card';
+  el.style.setProperty('--c', item.c);
   const n = item.images.length;
   el.innerHTML = `
     <div class="media">
