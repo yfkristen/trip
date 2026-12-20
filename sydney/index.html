@@ -228,7 +228,6 @@ html body .tag:not(.hot){color:color-mix(in srgb,var(--c) 80%,#102331)!important
 .grid>.card:nth-child(2n)::before{rotate:5deg;left:38%}
 @media(hover:hover){.card:hover{rotate:0deg;transform:translateY(-6px)}}
 .media{border-radius:22px 22px 0 0;overflow:hidden}
-.sticker{position:absolute;z-index:3;top:12px;right:12px;width:72px;height:72px;display:grid;place-items:center;text-align:center;padding:12px;border-radius:50%;background:var(--pop);color:#fff;font:700 18px/1.1 "Fredoka","Noto Sans TC",sans-serif;rotate:12deg;box-shadow:0 3px 0 rgba(0,0,0,.15);border:3px dashed rgba(255,255,255,.7)}
 @media(min-width:900px){
   .card.feat{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
   .card.feat .media{border-radius:22px 0 0 22px;border-bottom:0;border-right:2px solid color-mix(in srgb,var(--c) 18%,var(--card))}
@@ -236,7 +235,6 @@ html body .tag:not(.hot){color:color-mix(in srgb,var(--c) 80%,#102331)!important
   .card.feat .body{padding:30px 30px 30px;justify-content:center}
   .card.feat .body h3{font-size:26px}
   .card.feat .desc{font-size:17px}
-  .card.feat .sticker{width:88px;height:88px;padding:14px;font-size:22px;top:16px;right:16px}
 }
 @media(max-width:600px){
   .grid{gap:22px}
@@ -246,8 +244,12 @@ html body .tag:not(.hot){color:color-mix(in srgb,var(--c) 80%,#102331)!important
   .card::before{width:70px;height:20px;top:-10px}
   .media{border-radius:0;overflow:visible}
   .slides{overflow-x:auto}
-  .sticker{width:54px;height:54px;font-size:15px;top:0;right:-10px;padding:6px;border-width:2px}
 }
+.doodle{position:absolute;z-index:4;top:-20px;left:-14px;width:52px;height:52px;rotate:-12deg;pointer-events:none;filter:drop-shadow(0 3px 0 rgba(16,35,49,.12));animation:wob 3.5s ease-in-out infinite}
+.doodle svg{width:100%;height:100%;display:block}
+@keyframes wob{50%{rotate:-4deg;translate:0 -2px}}
+@media(prefers-reduced-motion:reduce){.doodle{animation:none}}
+@media(max-width:600px){.doodle{width:38px;height:38px;top:-14px;left:-8px}}
 </style>
 </head>
 <body>
@@ -360,7 +362,6 @@ html body .tag:not(.hot){color:color-mix(in srgb,var(--c) 80%,#102331)!important
   <section class="panel" id="chemist" role="tabpanel" aria-labelledby="t-chemist" hidden>
     <div class="lede">
       <h2>Chemist 藥妝店</h2>
-      <p>伴手禮大多在這裡買。</p>
     </div>
     <div class="shops">
       <div class="chain"><img class="sign" src="images/sign-chemist.webp" alt="Chemist Warehouse 招牌"><span><b>必知</b>　<b>Chemist Warehouse</b> 是澳洲規模最大的連鎖折扣藥妝與保健通路（小黃屋），價格便宜、市區分店很多，保健品、木瓜霜、保養品都可以在這裡一次買齊～但裡面真的好擠很多觀光客(๑*д*๑)!! 商品又很眼花撩亂～建議做好功課再去！</span></div>
@@ -392,7 +393,7 @@ const EXTS = ['jpg','webp','png','jpeg','JPG','JPEG','PNG'];
 const SNACKS = [
   { feat:true, brand:'Darrell Lea', name:'巧克力磚系列', c:'#c2185b',
     tags:[{t:'私心最愛',hot:true},{t:'很甜'}],
-    images:[{id:'IMG_0535',label:'系列圖'},{id:'IMG_0536',label:'Cookies & Cream White Chocolate'},{id:'IMG_0543',label:'Bullets Raspberry White Chocolate'}],
+    images:[{id:'darrell-rocklea',label:'Rocklea Road 系列'},{id:'IMG_0536',label:'Cookies & Cream White Chocolate'},{id:'IMG_0543',label:'Bullets Raspberry White Chocolate'}],
     desc:'很喜歡的系列，最喜歡的是這兩個～但口味有時會換，可依個人喜好。',
     note:{text:'很甜但很快樂'} },
   { brand:'其他片裝巧克力', name:'Cadbury、M&M\'s 等', c:'#4b1f6f',
@@ -517,6 +518,13 @@ const fill = (el, item, im) => {
   });
 };
 
+const DOODLE = {
+  heart: `<svg viewBox="0 0 64 64"><path d="M32 54C14 41 7 31 9 21c2-9 13-12 19-5l4 5 4-5c6-7 17-4 19 5 2 10-5 20-23 33z" fill="#ff6b6b" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M18 22c1-4 5-6 8-4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M52 8v8M48 12h8M8 46v6M5 49h6" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/></svg>`,
+  star: `<svg viewBox="0 0 64 64"><path d="M32 6l7.6 16.4L57 24.6 44 37l3.4 17.8L32 46l-15.4 8.8L20 37 7 24.6l17.4-2.2z" fill="#ffc93c" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="32" r="2.4" fill="#102331"/><circle cx="38" cy="32" r="2.4" fill="#102331"/><path d="M28 39q4 3 8 0" fill="none" stroke="#102331" stroke-width="2.4" stroke-linecap="round"/><path d="M54 50v6M51 53h6" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/></svg>`,
+  bolt: `<svg viewBox="0 0 64 64"><path d="M36 4L12 36h16l-6 24 28-34H34z" fill="#8b5cf6" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M50 10l4-4M54 18h6M8 48l-4 4" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/></svg>`,
+  cross: `<svg viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="14" fill="#2bb673" stroke="#102331" stroke-width="3"/><path d="M32 20v24M20 32h24" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M54 4v6M51 7h6" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/></svg>`
+};
+const doodle = (t) => DOODLE[/私心/.test(t) ? 'heart' : /勇者/.test(t) ? 'bolt' : /必買/.test(t) ? 'cross' : 'star'];
 const card = (item) => {
   const el = document.createElement('article');
   el.className = 'card' + (item.feat ? ' feat' : '');
@@ -527,11 +535,11 @@ const card = (item) => {
     <div class="media">
       <div class="slides">${item.images.map((im, i) => `<button class="slide" data-i="${i}" aria-label="放大：${esc(im.label || im.id)}"></button>`).join('')}</div>
       <div class="cap"></div>
-      ${hot ? `<span class="sticker">${esc(hot.t)}</span>` : ''}
       ${n > 1 ? `<div class="dots">${item.images.map((im, i) => `<button class="dot" data-i="${i}" aria-label="第 ${i + 1} 張：${esc(im.label)}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}
     </div>
+    ${hot ? `<span class="doodle" aria-hidden="true">${doodle(hot.t)}</span>` : ''}
     <div class="body">
-      ${item.tags?.some(t => t !== hot) ? `<div class="tags">${item.tags.filter(t => t !== hot).map(t => `<span class="tag">${esc(t.t)}</span>`).join('')}</div>` : ''}
+      ${item.tags?.length ? `<div class="tags">${item.tags.map(t => `<span class="tag${t.hot ? ' hot' : ''}">${esc(t.t)}</span>`).join('')}</div>` : ''}
       <h3>${esc(item.brand)} ${esc(item.name)}${item.sub ? `<span>${esc(item.sub)}</span>` : ''}</h3>
       ${[].concat(item.desc).map(d => `<p class="desc">${esc(d)}</p>`).join('')}
       ${item.note ? `<div class="note${item.note.warn ? ' warn' : ''}">${item.note.warn ? '<strong>注意</strong>' : ''}${esc(item.note.text)}</div>` : ''}
