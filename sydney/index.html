@@ -255,6 +255,16 @@ html body .tag:not(.hot){color:color-mix(in srgb,var(--c) 80%,#102331)!important
 .shops{position:relative;overflow:visible!important}
 .sdood{position:absolute;z-index:2;top:-26px;left:-16px;width:38px;height:38px;rotate:-14deg;animation:wob 3s ease-in-out infinite;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.hdood,.sdood{animation:none}}
+.parade{display:flex;justify-content:center;align-items:center;gap:clamp(14px,4vw,36px);margin:clamp(28px,5vw,48px) 0 8px}
+.parade i{width:clamp(34px,6vw,48px);height:clamp(34px,6vw,48px);animation:wob 3.6s ease-in-out infinite}
+.parade i:nth-child(odd){rotate:-10deg}.parade i:nth-child(even){rotate:8deg;translate:0 8px;animation-delay:-1.2s}
+.parade i:nth-child(3n){animation-delay:-2.2s}
+.parade svg{width:100%;height:100%;display:block}
+@media(prefers-reduced-motion:reduce){.parade i{animation:none}}
+.doodle[data-pos="tr"]{left:auto;right:-14px;rotate:12deg}
+.doodle[data-pos="br"]{top:auto;bottom:-16px;left:auto;right:-12px;rotate:10deg}
+.doodle[data-pos="bl"]{top:auto;bottom:-16px;rotate:-8deg}
+@media(max-width:600px){.doodle[data-pos="tr"]{right:-8px}.doodle[data-pos="br"]{right:-6px;bottom:-12px}.doodle[data-pos="bl"]{bottom:-12px}}
 </style>
 </head>
 <body>
@@ -347,12 +357,14 @@ html body .tag:not(.hot){color:color-mix(in srgb,var(--c) 80%,#102331)!important
     <small>兩間每週三都會更新特價，基本上就是很多東西會輪流 1/2 Price XD</small>
   </div>
     <div class="grid" id="g-snacks"></div>
+    <div class="parade" data-d="koala cookie candy choc egg" aria-hidden="true"></div>
     <div class="lede odd">
       <h2>見仁見智篇<i class="hdood" data-d="bolt" aria-hidden="true"></i></h2>
       <p>但都很值得嘗試，人生只有一次！至少要吃一次！</p>
     </div>
     <div class="grid" id="g-odd"></div>
     <p class="more">後續零食組別持續新增中</p>
+    <div class="parade" data-d="cracker heart chips" aria-hidden="true"></div>
   </section>
 
   <section class="panel" id="food" role="tabpanel" aria-labelledby="t-food" hidden>
@@ -362,6 +374,7 @@ html body .tag:not(.hot){color:color-mix(in srgb,var(--c) 80%,#102331)!important
     </div>
     <div class="grid" id="g-food"></div>
     <p class="more">持續補充中</p>
+    <div class="parade" data-d="fries star melon" aria-hidden="true"></div>
   </section>
 
   <section class="panel" id="chemist" role="tabpanel" aria-labelledby="t-chemist" hidden>
@@ -372,7 +385,7 @@ html body .tag:not(.hot){color:color-mix(in srgb,var(--c) 80%,#102331)!important
       <div class="chain"><img class="sign" src="images/sign-chemist.webp" alt="Chemist Warehouse 招牌"><span><b>必知</b>　<b>Chemist Warehouse</b> 是澳洲規模最大的連鎖折扣藥妝與保健通路（小黃屋），價格便宜、市區分店很多，保健品、木瓜霜、保養品都可以在這裡一次買齊～但裡面真的好擠很多觀光客(๑*д*๑)!! 商品又很眼花撩亂～建議做好功課再去！</span></div>
     </div>
     <div class="grid" id="g-chemist"></div>
-  </section>
+    <div class="parade" data-d="pill cross pill" aria-hidden="true"></div>  </section>
 </main>
 
 
@@ -433,7 +446,7 @@ const SNACKS = [
   { brand:'Coles', d:'cake', name:'Lamington Fingers', sub:'拉明頓蛋糕', c:'#5b3420',
     tags:[{t:'澳洲經典甜點'},{t:'椰子控'}],
     images:[{id:'IMG_0553',label:'18 入／350g 盒裝'}],
-    desc:'椰子絲蛋糕～是澳洲經典甜點，但椰子味很重，喜歡不喜歡很看個人（我喜歡）' },
+    desc:'椰子絲蛋糕～是澳洲經典甜點，但椰子味很重，喜歡不喜歡很看個人（我喜歡( ˶\'ᵕ\'˶)）' },
   { d:'cookie', brand:'Pods', name:'Mars', sub:'焦糖夾心巧克力餅乾', c:'#1c1c1c',
     tags:[{t:'會一直吃'}],
     images:[{id:'IMG_0554',label:'160g 袋裝'}],
@@ -461,7 +474,7 @@ const ODD = [
   { brand:'Vegemite', name:'抹醬', sub:'澳洲國民抹醬', c:'#d62828',
     tags:[{t:'勇者挑戰',hot:true}],
     images:[{id:'vegemite',label:'440g 罐裝'}],
-    desc:'同上......' },
+    desc:'同上(｡ŏ_ŏ)' },
 ];
 
 /* 在地美食：照片本身有背景，full:true 會滿版顯示；pos 可調整裁切位置 */
@@ -544,6 +557,9 @@ const DOODLE = {
 };
 const doodle = (t, d) => DOODLE[d] || DOODLE[/私心/.test(t) ? 'heart' : /勇者/.test(t) ? 'bolt' : /必買/.test(t) ? 'cross' : 'star'];
 document.querySelectorAll('.hdood,.sdood').forEach(e => e.innerHTML = DOODLE[e.dataset.d]);
+document.querySelectorAll('.parade').forEach(e => e.innerHTML = e.dataset.d.split(' ').map(k => `<i>${DOODLE[k]}</i>`).join(''));
+const POS = ['tl','br','tl','tr','bl','tr','br','tl','bl','tr'];
+let cardN = 0;
 const card = (item) => {
   const el = document.createElement('article');
   el.className = 'card' + (item.feat ? ' feat' : '');
@@ -556,7 +572,7 @@ const card = (item) => {
       <div class="cap"></div>
       ${n > 1 ? `<div class="dots">${item.images.map((im, i) => `<button class="dot" data-i="${i}" aria-label="第 ${i + 1} 張：${esc(im.label)}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}
     </div>
-    ${hot || item.d ? `<span class="doodle" aria-hidden="true">${doodle(hot?.t || '', item.d)}</span>` : ''}
+    ${hot || item.d ? `<span class="doodle" data-pos="${POS[(cardN++) % POS.length]}" aria-hidden="true">${doodle(hot?.t || '', item.d)}</span>` : ''}
     <div class="body">
       ${item.tags?.length ? `<div class="tags">${item.tags.map(t => `<span class="tag${t.hot ? ' hot' : ''}">${esc(t.t)}</span>`).join('')}</div>` : ''}
       <h3>${esc(item.brand)} ${esc(item.name)}${item.sub ? `<span>${esc(item.sub)}</span>` : ''}</h3>
