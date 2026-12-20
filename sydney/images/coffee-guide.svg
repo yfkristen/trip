@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#fff4e3"/>
+<g fill="#f3dcc0"><circle cx="70" cy="80" r="6"/><circle cx="730" cy="70" r="8"/><circle cx="740" cy="520" r="6"/><circle cx="60" cy="510" r="8"/><circle cx="400" cy="60" r="5"/></g>
+<text x="400" y="110" text-anchor="middle" font-family="Fredoka,Outfit,sans-serif" font-weight="700" font-size="54" fill="#5a3218">Aussie Coffee</text>
+<path d="M300 130q50 14 100 0t100 0" fill="none" stroke="#ff6b6b" stroke-width="5" stroke-linecap="round"/>
+<g stroke="#102331" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+ <!-- flat white -->
+ <g transform="translate(70 230)">
+  <path d="M20 30q10-24 0-48M45 30q10-24 0-48" fill="none" stroke="#c9a27e" stroke-width="4"/>
+  <path d="M0 40h130l-14 120a14 14 0 0 1-14 12H28a14 14 0 0 1-14-12z" fill="#fff"/>
+  <path d="M130 70h14a22 22 0 0 1 0 44h-20" fill="none"/>
+  <ellipse cx="65" cy="40" rx="65" ry="12" fill="#e9c9a0"/>
+  <path d="M50 38q15-12 30 0q-15 10-30 0z" fill="#fff" stroke-width="3"/>
+ </g>
+ <!-- long black -->
+ <g transform="translate(250 220)">
+  <path d="M30 40q10-24 0-48M60 40q10-24 0-48M90 40q10-24 0-48" fill="none" stroke="#c9a27e" stroke-width="4"/>
+  <path d="M0 50h120l-10 130a14 14 0 0 1-14 12H24a14 14 0 0 1-14-12z" fill="#fff"/>
+  <ellipse cx="60" cy="50" rx="60" ry="11" fill="#3b2314"/>
+  <ellipse cx="60" cy="50" rx="40" ry="6" fill="#a8733f" stroke="none"/>
+ </g>
+ <!-- piccolo -->
+ <g transform="translate(430 280)">
+  <path d="M28 20q8-18 0-36" fill="none" stroke="#c9a27e" stroke-width="4"/>
+  <path d="M0 30h80l-6 90a12 12 0 0 1-12 10H18a12 12 0 0 1-12-10z" fill="#fde2c4"/>
+  <ellipse cx="40" cy="30" rx="40" ry="8" fill="#d7a873"/>
+  <path d="M30 29q10-8 20 0q-10 7-20 0z" fill="#fff" stroke-width="3"/>
+ </g>
+ <!-- magic -->
+ <g transform="translate(570 250)">
+  <path d="M30 26q10-22 0-44M70 26q10-22 0-44" fill="none" stroke="#c9a27e" stroke-width="4"/>
+  <path d="M0 36h110l-10 110a14 14 0 0 1-14 12H24a14 14 0 0 1-14-12z" fill="#fff"/>
+  <path d="M110 66h12a20 20 0 0 1 0 40h-16" fill="none"/>
+  <ellipse cx="55" cy="36" rx="55" ry="10" fill="#c48a52"/>
+  <path d="M55 22l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#ffc93c" stroke-width="3"/>
+ </g>
+</g>
+<g font-family="Fredoka,Outfit,sans-serif" font-weight="700" font-size="28" fill="#102331" text-anchor="middle">
+ <text x="142" y="450">Flat White</text>
+ <text x="310" y="450">Long Black</text>
+ <text x="470" y="450">Piccolo</text>
+ <text x="632" y="450">Magic</text>
+</g>
+<g font-family="Noto Sans TC,sans-serif" font-size="22" fill="#8a6a4f" text-anchor="middle">
+ <text x="142" y="484">國民咖啡</text>
+ <text x="310" y="484">濃版美式</text>
+ <text x="470" y="484">迷你拿鐵</text>
+ <text x="632" y="484">墨爾本隱藏版</text>
+</g>
+</svg>

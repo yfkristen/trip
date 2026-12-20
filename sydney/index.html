@@ -410,7 +410,7 @@ html body .tag:not(.hot){color:color-mix(in srgb,var(--c) 80%,#102331)!important
 /* 照片：放進 images/ 資料夾，以編號命名，例如 images/IMG_0535.jpg
    （.jpeg / .png / .webp 也可以，大小寫皆可）。沒有照片時顯示包裝色塊。 */
 const DIR = 'images/';
-const EXTS = ['jpg','webp','png','jpeg','JPG','JPEG','PNG'];
+const EXTS = ['jpg','webp','png','jpeg','JPG','JPEG','PNG','svg'];
 
 /* 新增零食：在陣列最後加一筆。
    c = 色塊底色（約略包裝色），t = 色塊文字色（淺底時填深色）
@@ -533,6 +533,16 @@ const MISC = [
     tags:[{t:'生活小知識'}],
     images:[{id:'crossing-keychains',label:'行人按鈕造型吊飾',full:true},{id:'crossing-plush',label:'行人按鈕娃娃'}],
     desc:'過馬路、上下車都要按按鈕～～不然會等到天荒地老！最近還很流行這個按鈕的可愛娃娃＆吊飾～' },
+  { feat:true, brand:'澳洲咖啡', d:'coffee', name:'點餐小抄', sub:'Flat White・Long Black・Piccolo・Magic', c:'#8a5a33',
+    tags:[{t:'都去澳洲了！'},{t:'點餐不慌張'}],
+    images:[{id:'coffee-guide',label:'澳洲常見咖啡'}],
+    desc:['我其實很不懂咖啡～但就僅知道的資訊分享XDD（都去澳洲了總是要喝些特別的吧！！）',
+          '☕ Flat White｜澳洲國民咖啡！濃縮加上薄薄一層綿密奶泡，比拿鐵小杯、咖啡味更明顯',
+          '☕ Long Black｜先放熱水再倒雙份濃縮，像美式但更濃更香',
+          '☕ Piccolo｜迷你拿鐵，小杯濃縮配一點點牛奶，濃又順',
+          '☕ Magic｜源自墨爾本的隱藏版，雙份 ristretto（更濃縮的濃縮）加牛奶，介於 Flat White 和 Piccolo 之間',
+          '☕ Iced Coffee｜澳洲的冰咖啡常常會加冰淇淋和鮮奶油，比較像甜點！想喝一般冰咖啡可以點 Iced Latte'],
+    note:{text:'點餐常被問要哪種奶：Full Cream 全脂、Skim 脫脂，Oat 燕麥奶、Almond 杏仁奶、Soy 豆奶也都很常見～'} },
 ];
 
 const $ = (s, el=document) => el.querySelector(s);
@@ -571,6 +581,7 @@ const fill = (el, item, im) => {
 };
 
 const DOODLE = {
+  coffee: `<svg viewBox="0 0 64 64"><path d="M22 14q4-6 0-12M32 14q4-6 0-12" fill="none" stroke="#c9a27e" stroke-width="3" stroke-linecap="round"/><path d="M8 20h40l-4 32a6 6 0 0 1-6 5H18a6 6 0 0 1-6-5z" fill="#fff" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M48 26h4a8 8 0 0 1 0 16h-6" fill="none" stroke="#102331" stroke-width="3"/><ellipse cx="28" cy="20" rx="20" ry="4" fill="#c48a52" stroke="#102331" stroke-width="3"/><path d="M24 19q4-3 8 0q-4 3-8 0z" fill="#fff"/></svg>`,
   croissant: `<svg viewBox="0 0 64 64"><path d="M8 40c2-14 12-24 24-24s22 10 24 24c-4 4-9 4-12 1-3 5-9 7-12 7s-9-2-12-7c-3 3-8 3-12-1z" fill="#e8a04a" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M22 22l4 20M32 17v28M42 22l-4 20" fill="none" stroke="#b8742a" stroke-width="3" stroke-linecap="round"/><path d="M52 8v6M49 11h6" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/></svg>`,
   honey: `<svg viewBox="0 0 64 64"><rect x="14" y="8" width="36" height="9" rx="3" fill="#102331"/><path d="M16 17h32v32a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z" fill="#ffc93c" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M16 26q8 6 16 0t16 0" fill="none" stroke="#e08a00" stroke-width="3"/><path d="M24 34v10" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M54 30v6M51 33h6" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/></svg>`,
   walk: `<svg viewBox="0 0 64 64"><rect x="14" y="4" width="36" height="56" rx="18" fill="#102331"/><circle cx="32" cy="22" r="12" fill="#1f6fd6"/><path d="M32 30V15M26 20l6-6 6 6" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="46" r="7" fill="#d9dde2"/><path d="M56 8v6M53 11h6" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/></svg>`,
