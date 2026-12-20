@@ -209,7 +209,44 @@ footer{background:var(--sky);color:#fff}
   .card{border-radius:18px;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 14%,transparent)}
   .media{border:0}
   .slides{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 15%,var(--card))}
-  .shops .chain{flex-wrap:wrap}
+  .shops .chain:only-child{flex-wrap:wrap}
+}
+
+/* ---------- always bright ---------- */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light!important;--bg:#eef8ff;--ink:#102331;--soft:#4d5f6c;--faint:#8494a0;--line:#e4e9ed;--card:#fff;--sea-2:#e6f0f5;--note:#fff3e0;--note-ink:#8a4b0f;--warn:#ffe9e4;--warn-ink:#b3361b}
+html body header{background:linear-gradient(#ffd3ae,#ffe6cf 55%,#fff1e2)!important}
+html body .intro h1{color:var(--sky)!important}
+html body .intro p{color:#3e4f5b!important}
+html body .tag:not(.hot){color:color-mix(in srgb,var(--c) 80%,#102331)!important}
+
+/* ---------- scrapbook layout ---------- */
+.grid{grid-auto-flow:dense;gap:34px 28px;padding-top:10px}
+.card{overflow:visible;position:relative;rotate:-1deg;transition:rotate .3s,transform .3s,box-shadow .3s}
+.grid>.card:nth-child(3n+2){rotate:.9deg}
+.grid>.card:nth-child(3n){rotate:-.4deg}
+.card::before{content:"";position:absolute;z-index:3;top:-13px;left:50%;width:96px;height:26px;translate:-50% 0;rotate:-4deg;background:color-mix(in srgb,var(--c) 40%,#fff);opacity:.85;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.08);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px)}
+.grid>.card:nth-child(2n)::before{rotate:5deg;left:38%}
+@media(hover:hover){.card:hover{rotate:0deg;transform:translateY(-6px)}}
+.media{border-radius:22px 22px 0 0;overflow:hidden}
+.sticker{position:absolute;z-index:3;top:12px;right:12px;width:72px;height:72px;display:grid;place-items:center;text-align:center;padding:12px;border-radius:50%;background:var(--pop);color:#fff;font:700 18px/1.1 "Fredoka","Noto Sans TC",sans-serif;rotate:12deg;box-shadow:0 3px 0 rgba(0,0,0,.15);border:3px dashed rgba(255,255,255,.7)}
+@media(min-width:900px){
+  .card.feat{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .card.feat .media{border-radius:22px 0 0 22px;border-bottom:0;border-right:2px solid color-mix(in srgb,var(--c) 18%,var(--card))}
+  .card.feat .slides{aspect-ratio:auto;height:100%;min-height:340px}
+  .card.feat .body{padding:30px 30px 30px;justify-content:center}
+  .card.feat .body h3{font-size:26px}
+  .card.feat .desc{font-size:17px}
+  .card.feat .sticker{width:88px;height:88px;padding:14px;font-size:22px;top:16px;right:16px}
+}
+@media(max-width:600px){
+  .grid{gap:22px}
+  .card{rotate:-.5deg}
+  .grid>.card:nth-child(3n+2){rotate:.5deg}
+  .grid>.card:nth-child(3n){rotate:-.2deg}
+  .card::before{width:70px;height:20px;top:-10px}
+  .media{border-radius:0;overflow:visible}
+  .slides{overflow-x:auto}
+  .sticker{width:54px;height:54px;font-size:15px;top:0;right:-10px;padding:6px;border-width:2px}
 }
 </style>
 </head>
@@ -353,7 +390,7 @@ const EXTS = ['jpg','webp','png','jpeg','JPG','JPEG','PNG'];
    tags 裡 hot:true 的會用珊瑚色標示
    note.warn = true 時用紅色提醒樣式 */
 const SNACKS = [
-  { brand:'Darrell Lea', name:'巧克力磚系列', c:'#c2185b',
+  { feat:true, brand:'Darrell Lea', name:'巧克力磚系列', c:'#c2185b',
     tags:[{t:'私心最愛',hot:true},{t:'很甜'}],
     images:[{id:'IMG_0535',label:'系列圖'},{id:'IMG_0536',label:'Cookies & Cream White Chocolate'},{id:'IMG_0543',label:'Bullets Raspberry White Chocolate'}],
     desc:'很喜歡的系列，最喜歡的是這兩個～但口味有時會換，可依個人喜好。',
@@ -375,7 +412,7 @@ const SNACKS = [
     tags:[{t:'經典必試'},{t:'可當伴手禮'}],
     images:[{id:'IMG_0550',label:'多口味盒裝：Nacho Cheese、Chicken Parmi、Barbecue、Ultimate Cheese、Wicked Sweet Chilli、Epic Garlic Bread、Vegemite & Cheese'},{id:'IMG_0549',label:'15 入綜合小包裝：Pizza、Barbecue、Mini Chicken Crimpy'}],
     desc:'這應該算很有名的烘烤餅乾～我一般般，但好像又是必試？烤雞、pizza 比較經典！或都想吃的話有賣小包小包的～或想當伴手禮也是個選項！' },
-  { brand:'Sunbites', name:'Grain Waves', sub:'Sour Cream & Chives 酸奶洋蔥口味', c:'#1f7a5a',
+  { feat:true, brand:'Sunbites', name:'Grain Waves', sub:'Sour Cream & Chives 酸奶洋蔥口味', c:'#1f7a5a',
     tags:[{t:'必吃',hot:true},{t:'有小包裝'}],
     images:[{id:'IMG_0551',label:'170g 大包裝'},{id:'IMG_0552',label:'8 小包盒裝'}],
     desc:'這個就不多說了！必吃！其他口味都還好～另外他也有小包裝的～我回台灣買了好多盒' },
@@ -395,7 +432,7 @@ const SNACKS = [
     tags:[{t:'會一直吃'}],
     images:[{id:'IMG_0554',label:'160g 袋裝'}],
     desc:'也是包餡巧克力，其實這類零食都好像～但就是會不知不覺一直吃⋯（也是電影院常見零食）' },
-  { brand:"M&M's", name:'椰子口味', sub:'Coconut Flavour · Inspired by Bounty', c:'#1a8fd6',
+  { feat:true, brand:"M&M's", name:'椰子口味', sub:'Coconut Flavour · Inspired by Bounty', c:'#1a8fd6',
     tags:[{t:'私心置入',hot:true},{t:'會上癮'},{t:'要靠緣分'}],
     images:[{id:'mms-coconut',label:'160g 藍色袋裝'}],
     desc:'小顆的 M&M\'s 澳洲有椰子口味的，那個真的好好吃！！會上癮（可是找它要緣分～是藍色包裝）' },
@@ -427,7 +464,7 @@ const FOOD = [
     tags:[{t:'澳洲街頭經典'},{t:'超 heavy'}],
     images:[{id:'food-hsp',label:'薯條＋烤肉＋醬',full:true}],
     desc:'好吃的，但真的很 heavy～就是很多的薯條上面鋪肉（通常選牛＋羊）再淋醬（標準是 BBQ + garlic，但可以按自己口味選～有些人會加辣椒醬）' },
-  { brand:'Black Star Pastry', name:'西瓜蛋糕', sub:'Strawberry Watermelon Cake', c:'#e0506a',
+  { feat:true, brand:'Black Star Pastry', name:'西瓜蛋糕', sub:'Strawberry Watermelon Cake', c:'#e0506a',
     tags:[{t:'雪梨必吃',hot:true},{t:'清爽'}],
     images:[{id:'food-watermelon-cake',label:'草莓、西瓜、玫瑰花瓣、開心果',full:true,pos:'center 78%'}],
     desc:'雪梨有常被列為必吃的西瓜蛋糕，可以參考～蠻清爽的' },
@@ -435,7 +472,7 @@ const FOOD = [
 
 /* Chemist 藥妝店（伴手禮） */
 const CHEMIST = [
-  { brand:"Lucas' / Real Paw Paw", name:'木瓜霜', sub:'Papaw Ointment', c:'#d7261e',
+  { feat:true, brand:"Lucas' / Real Paw Paw", name:'木瓜霜', sub:'Papaw Ointment', c:'#d7261e',
     tags:[{t:'必買',hot:true},{t:'伴手禮'}],
     images:[{id:'papaw-lucas',label:"Lucas' Papaw Ointment"},{id:'papaw-real',label:'Real Paw Paw Ointment'}],
     desc:"第一個當然是木瓜霜，雖然大家都推薦 Lucas'（有很多很像它的仿品～不要被騙啦）但它的凡士林味道太重啦，或也可以參考 Real Paw Paw，它就是木瓜味～" },
@@ -483,17 +520,19 @@ const fill = (el, item, im) => {
 
 const card = (item) => {
   const el = document.createElement('article');
-  el.className = 'card';
+  el.className = 'card' + (item.feat ? ' feat' : '');
+  const hot = (item.tags || []).find(t => t.hot);
   el.style.setProperty('--c', item.c);
   const n = item.images.length;
   el.innerHTML = `
     <div class="media">
       <div class="slides">${item.images.map((im, i) => `<button class="slide" data-i="${i}" aria-label="放大：${esc(im.label || im.id)}"></button>`).join('')}</div>
       <div class="cap"></div>
+      ${hot ? `<span class="sticker">${esc(hot.t)}</span>` : ''}
       ${n > 1 ? `<div class="dots">${item.images.map((im, i) => `<button class="dot" data-i="${i}" aria-label="第 ${i + 1} 張：${esc(im.label)}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}
     </div>
     <div class="body">
-      ${item.tags?.length ? `<div class="tags">${item.tags.map(t => `<span class="tag${t.hot ? ' hot' : ''}">${esc(t.t)}</span>`).join('')}</div>` : ''}
+      ${item.tags?.some(t => t !== hot) ? `<div class="tags">${item.tags.filter(t => t !== hot).map(t => `<span class="tag">${esc(t.t)}</span>`).join('')}</div>` : ''}
       <h3>${esc(item.brand)} ${esc(item.name)}${item.sub ? `<span>${esc(item.sub)}</span>` : ''}</h3>
       ${[].concat(item.desc).map(d => `<p class="desc">${esc(d)}</p>`).join('')}
       ${item.note ? `<div class="note${item.note.warn ? ' warn' : ''}">${item.note.warn ? '<strong>注意</strong>' : ''}${esc(item.note.text)}</div>` : ''}
