@@ -268,6 +268,11 @@ html body .tag:not(.hot){color:color-mix(in srgb,var(--c) 80%,#102331)!important
 .sign.big{height:auto;width:min(200px,30%);aspect-ratio:4/3;object-fit:cover;flex:none}
 .shops .chain:has(.sign.big){flex-wrap:nowrap;align-items:center;gap:18px}
 @media(max-width:700px){.shops .chain:has(.sign.big){gap:12px}.sign.big{width:30%}}
+html body .intro{padding-top:clamp(14px,2.6vw,30px)}
+html body .intro h1::after{margin-top:2px}
+html body .intro p{margin-top:4px}
+html body .scene{margin-top:clamp(10px,2vw,22px)}
+@media(min-width:701px){html body .scene{height:clamp(160px,25vw,330px)}}
 </style>
 </head>
 <body>
@@ -511,7 +516,7 @@ const FOOD = [
   { brand:'Boost Juice', d:'smoothie', name:'果汁冰沙', sub:'澳洲本土的冰沙連鎖店', c:'#3aa335',
     tags:[{t:'到處都有'},{t:'消暑'}],
     images:[{id:'food-boost',label:'各種水果冰沙',full:true}],
-    desc:'其實東南亞也很多～但澳洲也好多不知道為什麼XD 原來它就是澳洲本土起家的果汁冰沙連鎖店（2000 年從阿德雷德開始），後來才開到東南亞等很多國家，所以在澳洲到處都看得到～逛街走累了來一杯很消暑！' },
+    desc:'是澳洲本土起家的果汁冰沙連鎖店（但東南亞也很多哈哈哈）' },
   { brand:'Anita', d:'icecream', name:'Gelato 義式冰淇淋', sub:'La Mamma del Gelato', c:'#e58fb0',
     tags:[{t:'超讚'},{t:'連鎖店'}],
     images:[{id:'food-anita',label:'口味超多可以混搭',full:true}],
