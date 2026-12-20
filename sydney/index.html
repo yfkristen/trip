@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>雪梨攻略</title>
-<meta name="claude:search" content="雪梨旅遊攻略單頁：私心推薦的澳洲超市零食清單（含口味很挑人的見仁見智篇）與熱門伴手禮整理，並附上 Coles 與 Woolworths 兩大超市店型的小提醒。商品照片去背後浮在品牌色底上。上方是雪梨港灣歌劇院與港灣大橋的插畫，下方以分頁切換零食與伴手禮，每張卡片有包裝色塊或商品照片、品牌、描述與註記。類似旅遊部落格的購物清單或必買清單。">
+<meta name="claude:search" content="雪梨旅遊攻略單頁：私心推薦的澳洲超市零食清單（含口味很挑人的見仁見智篇）、在地美食補充與熱門伴手禮整理，並附上 Coles 與 Woolworths 兩大超市店型的小提醒。商品照片去背後浮在品牌色底上。上方是雪梨港灣歌劇院與港灣大橋的插畫，下方以分頁切換零食與伴手禮，每張卡片有包裝色塊或商品照片、品牌、描述與註記。類似旅遊部落格的購物清單或必買清單。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
@@ -46,8 +46,9 @@ header{position:relative;background:linear-gradient(#ffd9b8,#ffe9d6 55%,#f6efe6)
 
 /* ---------- tabs ---------- */
 nav{position:sticky;top:0;z-index:20;background:var(--sea);padding:10px max(5vw,16px)}
-.tabs{display:flex;gap:6px;max-width:1240px;margin:0 auto}
-.tab{flex:0 1 auto;min-height:44px;padding:8px 20px;border:0;border-radius:999px;background:transparent;color:#cfe2ec;font-weight:700;font-size:16px;cursor:pointer;transition:background .2s,color .2s}
+.tabs{display:flex;gap:6px;max-width:1240px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;white-space:nowrap;min-height:44px;padding:8px 20px;border:0;border-radius:999px;background:transparent;color:#cfe2ec;font-weight:700;font-size:16px;cursor:pointer;transition:background .2s,color .2s}
 .tab:hover{color:#fff}
 .tab[aria-selected=true]{background:#fff;color:var(--sea)}
 .tab:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
@@ -142,7 +143,7 @@ footer{background:var(--sea);color:#cfe2ec;text-align:center;padding:28px 16px c
 .lbb:hover{background:rgba(255,255,255,.26)}
 .lbb:focus-visible{outline:2px solid #fff}
 #lbx{top:16px;right:16px}#lbp{left:16px;top:50%;transform:translateY(-50%)}#lbn{right:16px;top:50%;transform:translateY(-50%)}
-@media(max-width:600px){#lbp,#lbn{top:auto;bottom:24px;transform:none}.tab{padding:8px 14px}}
+@media(max-width:600px){#lbp,#lbn{top:auto;bottom:24px;transform:none}.tab{padding:8px 13px;font-size:15px}.tab b{display:none}}
 
 /* phone: compact row cards, image left, text right */
 @media(max-width:600px){
@@ -253,6 +254,7 @@ footer{background:var(--sea);color:#cfe2ec;text-align:center;padding:28px 16px c
 <nav aria-label="分頁">
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="t-snacks" aria-controls="snacks" aria-selected="true">私心推薦零食<b id="n-snacks"></b></button>
+    <button class="tab" role="tab" id="t-food" aria-controls="food" aria-selected="false" tabindex="-1">在地美食<b id="n-food"></b></button>
     <button class="tab" role="tab" id="t-gifts" aria-controls="gifts" aria-selected="false" tabindex="-1">熱門伴手禮<b>整理中</b></button>
   </div>
 </nav>
@@ -276,6 +278,15 @@ footer{background:var(--sea);color:#cfe2ec;text-align:center;padding:28px 16px c
     </div>
     <div class="grid" id="g-odd"></div>
     <p class="more">後續零食組別持續新增中</p>
+  </section>
+
+  <section class="panel" id="food" role="tabpanel" aria-labelledby="t-food" hidden>
+    <div class="lede">
+      <h2>在地美食</h2>
+      <p>超市以外，一些值得專程吃的食物補充。</p>
+    </div>
+    <div class="grid" id="g-food"></div>
+    <p class="more">持續補充中</p>
   </section>
 
   <section class="panel" id="gifts" role="tabpanel" aria-labelledby="t-gifts" hidden>
@@ -361,6 +372,18 @@ const ODD = [
     desc:'同上......' },
 ];
 
+/* 在地美食：照片本身有背景，full:true 會滿版顯示；pos 可調整裁切位置 */
+const FOOD = [
+  { brand:'Kebab 店', name:'HSP', sub:'Halal Snack Pack', c:'#c8641e',
+    tags:[{t:'澳洲街頭經典'},{t:'超 heavy'}],
+    images:[{id:'food-hsp',label:'薯條＋烤肉＋醬',full:true}],
+    desc:'好吃的，但真的很 heavy～就是很多的薯條上面鋪肉（通常選牛＋羊）再淋醬（標準是 BBQ + garlic，但可以按自己口味選～有些人會加辣椒醬）' },
+  { brand:'Black Star Pastry', name:'西瓜蛋糕', sub:'Strawberry Watermelon Cake', c:'#e0506a',
+    tags:[{t:'雪梨必吃',hot:true},{t:'清爽'}],
+    images:[{id:'food-watermelon-cake',label:'草莓、西瓜、玫瑰花瓣、開心果',full:true,pos:'center 78%'}],
+    desc:'雪梨有必吃西瓜蛋糕，可以參考～蠻清爽的' },
+];
+
 /* 熱門伴手禮：待補，格式同上；補上資料後空白卡片會自動消失 */
 const GIFTS = [];
 const GHOSTS = 6;
@@ -394,6 +417,7 @@ const fill = (el, item, im) => {
     if (!src) return;
     const img = new Image();
     if (im.full) img.className = 'full';
+    if (im.pos) img.style.objectPosition = im.pos;
     img.src = src; img.alt = item.brand + ' ' + item.name + (im.label ? '：' + im.label : '');
     el.replaceChildren(img);
   });
@@ -448,32 +472,38 @@ const GIFT_SVG = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" str
 
 const gs = $('#g-snacks');
 SNACKS.forEach(s => gs.appendChild(card(s)));
-const go = $('#g-odd');
-ODD.forEach(s => go.appendChild(card(s)));
+const gOdd = $('#g-odd');
+ODD.forEach(s => gOdd.appendChild(card(s)));
 $('#n-snacks').textContent = SNACKS.length + ODD.length;
+
+const gf = $('#g-food');
+FOOD.forEach(f => gf.appendChild(card(f)));
+$('#n-food').textContent = FOOD.length;
 
 const gg = $('#g-gifts');
 if (GIFTS.length) GIFTS.forEach(g => gg.appendChild(card(g)));
 else gg.innerHTML = Array.from({ length: GHOSTS }, () => `<div class="ghost">${GIFT_SVG}<span>待補</span></div>`).join('');
 
-/* tabs, routed on #snacks / #gifts */
-const tabs = [$('#t-snacks'), $('#t-gifts')];
-const panels = [$('#snacks'), $('#gifts')];
+/* tabs, routed on #snacks / #food / #gifts */
+const HASH = ['#snacks', '#food', '#gifts'];
+const tabs = HASH.map(h => $('#t-' + h.slice(1)));
+const panels = HASH.map(h => $(h));
 const select = (i, focus) => {
   tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; });
   if (focus) tabs[i].focus();
+  tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
   const nav = $('nav');
   if (scrollY > nav.offsetTop) scrollTo({ top: nav.offsetTop });
 };
-const fromHash = () => select(location.hash === '#gifts' ? 1 : 0);
+const go = i => { history.replaceState(null, '', HASH[i]); select(i); };
+const fromHash = () => select(Math.max(0, HASH.indexOf(location.hash)));
 tabs.forEach((t, i) => {
-  t.addEventListener('click', () => { history.replaceState(null, '', i ? '#gifts' : '#snacks'); select(i); });
+  t.addEventListener('click', () => go(i));
   t.addEventListener('keydown', e => {
     if (!/Arrow(Left|Right)/.test(e.key)) return;
     e.preventDefault();
-    const j = 1 - i;
-    history.replaceState(null, '', j ? '#gifts' : '#snacks');
-    select(j, true);
+    const j = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+    go(j); tabs[j].focus();
   });
 });
 addEventListener('hashchange', fromHash);
