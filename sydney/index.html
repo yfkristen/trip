@@ -265,6 +265,9 @@ html body .tag:not(.hot){color:color-mix(in srgb,var(--c) 80%,#102331)!important
 .doodle[data-pos="br"]{top:auto;bottom:-16px;left:auto;right:-12px;rotate:10deg}
 .doodle[data-pos="bl"]{top:auto;bottom:-16px;rotate:-8deg}
 @media(max-width:600px){.doodle[data-pos="tr"]{right:-8px}.doodle[data-pos="br"]{right:-6px;bottom:-12px}.doodle[data-pos="bl"]{bottom:-12px}}
+.sign.big{height:auto;width:min(409px,45%);aspect-ratio:auto;object-fit:contain;flex:none}
+.shops .chain:has(.sign.big){flex-wrap:nowrap;align-items:center;gap:20px}
+@media(max-width:700px){.shops .chain:has(.sign.big){flex-wrap:wrap;gap:12px}.sign.big{width:100%;max-width:409px}}
 </style>
 </head>
 <body>
@@ -379,10 +382,10 @@ html body .tag:not(.hot){color:color-mix(in srgb,var(--c) 80%,#102331)!important
 
   <section class="panel" id="chemist" role="tabpanel" aria-labelledby="t-chemist" hidden>
     <div class="lede">
-      <h2>Chemist 藥妝店<i class="hdood" data-d="pill" aria-hidden="true"></i></h2>
+      <h2>Chemist Warehouse<i class="hdood" data-d="pill" aria-hidden="true"></i></h2>
     </div>
     <div class="shops"><i class="sdood" data-d="bulb" aria-hidden="true"></i>
-      <div class="chain"><img class="sign" src="images/sign-chemist.webp" alt="Chemist Warehouse 招牌"><span><b>必知</b>　<b>Chemist Warehouse</b> 是澳洲規模最大的連鎖折扣藥妝與保健通路（小黃屋），價格便宜、市區分店很多，保健品、木瓜霜、保養品都可以在這裡一次買齊～但裡面真的好擠很多觀光客(๑*д*๑)!! 商品又很眼花撩亂～建議做好功課再去！</span></div>
+      <div class="chain"><img class="sign big" src="images/sign-chemist.webp" alt="Chemist Warehouse 招牌"><span><b>必知</b>　是澳洲規模最大的連鎖折扣藥妝與保健通路（小黃屋），價格便宜、市區分店很多，保健品、木瓜霜、保養品都可以在這裡一次買齊～但裡面真的好擠很多觀光客(๑*д*๑)!! 商品又很眼花撩亂～建議做好功課再去！</span></div>
     </div>
     <div class="grid" id="g-chemist"></div>
     <div class="parade" data-d="pill cross pill" aria-hidden="true"></div>  </section>
