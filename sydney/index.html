@@ -2,718 +2,417 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f6f3ee">
-<title>雪梨攻略｜私心零食與伴手禮</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雪梨攻略</title>
+<meta name="claude:search" content="雪梨旅遊攻略單頁：私心推薦的澳洲超市零食清單與熱門伴手禮整理。上方是雪梨港灣歌劇院與港灣大橋的插畫，下方以分頁切換零食與伴手禮，每張卡片有包裝色塊或商品照片、品牌、描述與註記。類似旅遊部落格的購物清單或必買清單。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #f6f3ee;
-    --surface: #ffffff;
-    --ink: #1f2a33;
-    --ink-soft: #5b6873;
-    --ink-faint: #94a0a9;
-    --line: #e7e1d8;
-    --harbour: #1d5c7a;      /* 港灣藍 */
-    --harbour-soft: #e4eef3;
-    --sand: #c98b4b;         /* 沙灘金 */
-    --note-bg: #fff6e6;
-    --note-ink: #8a5a1f;
-    --warn-bg: #fdeeee;
-    --warn-ink: #9b3b3b;
-    --radius: 18px;
-    --shadow: 0 1px 2px rgba(31,42,51,.04), 0 6px 24px rgba(31,42,51,.06);
-    --shadow-hover: 0 2px 4px rgba(31,42,51,.06), 0 14px 36px rgba(31,42,51,.10);
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
-  img { display: block; max-width: 100%; }
-  button { font: inherit; color: inherit; }
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0c1a24);
+  --ink:light-dark(#102331,#eef3f6);
+  --soft:light-dark(#4d5f6c,#a9b9c4);
+  --faint:light-dark(#8494a0,#71838f);
+  --line:light-dark(#e4e9ed,#1f3342);
+  --card:light-dark(#ffffff,#122634);
+  --sea:#0f4c6e;
+  --sea-2:light-dark(#e6f0f5,#16303f);
+  --coral:#ff6b4a;
+  --note:light-dark(#fff3e0,#3a2a17);
+  --note-ink:light-dark(#8a4b0f,#ffcf99);
+  --warn:light-dark(#ffe9e4,#3d1d17);
+  --warn-ink:light-dark(#b3361b,#ffb3a1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Outfit","Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
 
-  /* ---------- Header ---------- */
-  .hero {
-    padding: calc(48px + env(safe-area-inset-top)) 20px 28px;
-    text-align: center;
-  }
-  .hero .eyebrow {
-    display: inline-block;
-    font-size: 12px;
-    letter-spacing: .28em;
-    text-transform: uppercase;
-    color: var(--harbour);
-    margin-bottom: 10px;
-  }
-  .hero h1 {
-    margin: 0;
-    font-size: clamp(30px, 6vw, 46px);
-    font-weight: 700;
-    letter-spacing: .06em;
-  }
-  .hero p {
-    margin: 10px auto 0;
-    max-width: 520px;
-    color: var(--ink-soft);
-    font-size: 15px;
-  }
+/* ---------- hero ---------- */
+header{position:relative;background:linear-gradient(#ffd9b8,#ffe9d6 55%,#f6efe6);color:#102331;overflow:hidden}
+:root[data-theme=dark] header{background:linear-gradient(#1b2a4a,#3b3a63 55%,#5a4a6a)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header{background:linear-gradient(#1b2a4a,#3b3a63 55%,#5a4a6a)}}
+.intro{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,20px) 0}
+.intro h1{margin:0;font:900 clamp(40px,8vw,72px)/1.05 "Noto Sans TC",sans-serif;letter-spacing:.04em;color:var(--sea)}
+.intro p{margin:14px 0 0;max-width:30em;font-size:17px;color:#3e4f5b}
+:root[data-theme=dark] .intro h1{color:#fff}:root[data-theme=dark] .intro p{color:#e1d9ea}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .intro h1{color:#fff}:root:not([data-theme=light]) .intro p{color:#e1d9ea}}
+.scene{display:block;width:100%;height:clamp(200px,34vw,400px);margin-top:-10px}
 
-  /* ---------- Tabs ---------- */
-  .tabbar {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    display: flex;
-    justify-content: center;
-    padding: 12px 16px;
-    background: rgba(246,243,238,.86);
-    backdrop-filter: saturate(160%) blur(12px);
-    -webkit-backdrop-filter: saturate(160%) blur(12px);
-    border-bottom: 1px solid transparent;
-    transition: border-color .2s;
-  }
-  .tabbar.stuck { border-bottom-color: var(--line); }
-  .tabs {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    width: 100%;
-    max-width: 420px;
-    padding: 4px;
-    background: #ebe5dc;
-    border-radius: 999px;
-  }
-  .tabs .pill {
-    position: absolute;
-    top: 4px; bottom: 4px; left: 4px;
-    width: calc(50% - 4px);
-    background: var(--surface);
-    border-radius: 999px;
-    box-shadow: 0 1px 3px rgba(0,0,0,.08);
-    transition: transform .32s cubic-bezier(.4,.1,.2,1);
-  }
-  .tabs[data-active="1"] .pill { transform: translateX(100%); }
-  .tab {
-    position: relative;
-    z-index: 1;
-    border: 0;
-    background: none;
-    padding: 10px 8px;
-    border-radius: 999px;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--ink-soft);
-    cursor: pointer;
-    transition: color .2s;
-    white-space: nowrap;
-  }
-  .tab[aria-selected="true"] { color: var(--ink); }
-  .tab:focus-visible { outline: 2px solid var(--harbour); outline-offset: 2px; }
+/* ---------- tabs ---------- */
+nav{position:sticky;top:0;z-index:20;background:var(--sea);padding:10px max(5vw,16px)}
+.tabs{display:flex;gap:6px;max-width:1240px;margin:0 auto}
+.tab{flex:0 1 auto;min-height:44px;padding:8px 20px;border:0;border-radius:999px;background:transparent;color:#cfe2ec;font-weight:700;font-size:16px;cursor:pointer;transition:background .2s,color .2s}
+.tab:hover{color:#fff}
+.tab[aria-selected=true]{background:#fff;color:var(--sea)}
+.tab:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.tab b{font-weight:500;opacity:.7;margin-left:6px;font-size:14px}
 
-  /* ---------- Panels ---------- */
-  main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 64px; }
-  .panel[hidden] { display: none; }
-  .panel { animation: fade .35s ease; }
-  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* ---------- panels ---------- */
+main{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 64px}
+.panel[hidden]{display:none}
+.lede{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:28px}
+.lede h2{margin:0;font:900 clamp(28px,4vw,40px)/1.1 "Noto Sans TC",sans-serif}
+.lede p{margin:0;color:var(--soft);max-width:36em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px}
 
-  .panel-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    margin: 8px 4px 18px;
-  }
-  .panel-head h2 { margin: 0; font-size: 20px; letter-spacing: .04em; }
-  .panel-head span { font-size: 13px; color: var(--ink-faint); }
+/* ---------- card ---------- */
+.card{display:flex;flex-direction:column;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 1px 2px rgba(16,35,49,.06),0 10px 30px rgba(16,35,49,.08);transition:transform .25s,box-shadow .25s}
+@media(hover:hover){.card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(16,35,49,.08),0 18px 40px rgba(16,35,49,.14)}}
+.media{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/3}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;cursor:zoom-in;border:0;padding:0;background:none}
+.slide img{width:100%;height:100%;object-fit:cover}
 
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 22px;
-  }
+/* packaging-colour cover, shown until a photo exists */
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px;background:var(--c);color:var(--t,#fff);overflow:hidden;text-align:left}
+.cover::before{content:"";position:absolute;right:-18%;bottom:-38%;width:78%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.13)}
+.cover::after{content:"";position:absolute;right:8%;bottom:-12%;width:38%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.1)}
+.cover .br{position:relative;font:800 13px/1 "Outfit",sans-serif;opacity:.85}
+.cover .pn{position:relative;font:800 clamp(26px,3.4vw,34px)/1.05 "Outfit","Noto Sans TC",sans-serif;max-width:85%}
+.cover .vl{position:relative;font-size:14px;opacity:.9;margin-top:6px;max-width:85%;line-height:1.45}
+.cover .id{position:absolute;top:16px;right:16px;font-size:13px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.18)}
 
-  /* ---------- Card ---------- */
-  .card {
-    display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    overflow: hidden;
-    transition: transform .25s ease, box-shadow .25s ease;
-  }
-  @media (hover: hover) {
-    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
-  }
+.cap{position:absolute;left:14px;bottom:14px;z-index:2;max-width:calc(100% - 90px);padding:4px 11px;border-radius:9px;background:rgba(10,20,28,.62);color:#fff;font-size:13px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;backdrop-filter:blur(6px)}
+.cap:empty{display:none}
+.dots{position:absolute;right:12px;bottom:12px;z-index:2;display:flex;gap:2px;padding:2px 4px;border-radius:999px;background:rgba(10,20,28,.4)}
+.dot{width:22px;height:22px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dot::after{content:"";width:7px;height:7px;border-radius:50%;background:#fff;opacity:.5;transition:opacity .2s,transform .2s}
+.dot[aria-current=true]::after{opacity:1;transform:scale(1.25)}
+.dot:focus-visible{outline:2px solid #fff;border-radius:50%}
 
-  .media { position: relative; background: #f1ede6; }
-  .media .frame {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    cursor: zoom-in;
-  }
-  .media .frame img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    transition: opacity .25s;
-  }
-  .badge {
-    position: absolute;
-    top: 12px; left: 12px;
-    z-index: 2;
-    padding: 2px 10px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .08em;
-    color: var(--ink);
-    background: rgba(255,255,255,.9);
-    border-radius: 999px;
-    backdrop-filter: blur(6px);
-  }
-  .caption {
-    position: absolute;
-    left: 12px; right: 12px; bottom: 12px;
-    z-index: 2;
-    display: flex;
-    pointer-events: none;
-  }
-  .caption span {
-    max-width: 100%;
-    padding: 3px 10px;
-    font-size: 12px;
-    color: #fff;
-    background: rgba(20,28,34,.62);
-    border-radius: 8px;
-    backdrop-filter: blur(6px);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+.body{display:flex;flex-direction:column;gap:10px;padding:20px 22px 24px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--sea-2);color:var(--sea)}
+:root[data-theme=dark] .tag{color:#9fd0ea}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#9fd0ea}}
+.tag.hot{background:var(--coral);color:#fff}
+.body h3{margin:0;font:700 20px/1.35 "Outfit","Noto Sans TC",sans-serif}
+.body h3 span{display:block;font-size:14px;font-weight:500;color:var(--faint);margin-top:2px}
+.desc{margin:0;color:var(--soft)}
+.note{margin-top:auto;padding:12px 14px;border-radius:14px;background:var(--note);color:var(--note-ink);font-size:15px;line-height:1.6}
+.note.warn{background:var(--warn);color:var(--warn-ink)}
+.note strong{display:block;font-size:13px;margin-bottom:2px}
 
-  /* placeholder when photo not yet uploaded */
-  .ph {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    color: var(--ink-faint);
-    background:
-      repeating-linear-gradient(135deg, transparent 0 14px, rgba(0,0,0,.025) 14px 28px),
-      linear-gradient(160deg, #f4efe7, #ebe4d9);
-    text-align: center;
-    padding: 16px;
-  }
-  .ph svg { width: 34px; height: 34px; opacity: .55; }
-  .ph b { font-size: 13px; letter-spacing: .06em; color: var(--ink-soft); }
-  .ph small { font-size: 12px; }
+/* ---------- gifts empty state ---------- */
+.ghost{border:2px dashed var(--line);border-radius:22px;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--faint);background:var(--bg)}
+.ghost svg{width:64px;height:64px}
+.more{margin:40px 0 0;text-align:center;color:var(--faint);font-size:15px}
 
-  .thumbs {
-    display: flex;
-    gap: 8px;
-    padding: 10px 12px 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .thumbs::-webkit-scrollbar { display: none; }
-  .thumb {
-    position: relative;
-    flex: 0 0 56px;
-    height: 56px;
-    padding: 0;
-    border: 2px solid transparent;
-    border-radius: 10px;
-    overflow: hidden;
-    background: #efe9e0;
-    cursor: pointer;
-    transition: border-color .2s, opacity .2s;
-    opacity: .65;
-  }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .thumb .ph { padding: 2px; gap: 0; }
-  .thumb .ph svg { display: none; }
-  .thumb .ph b { font-size: 9px; letter-spacing: 0; }
-  .thumb .ph small { display: none; }
-  .thumb[aria-current="true"] { border-color: var(--harbour); opacity: 1; }
-  .thumb:focus-visible { outline: 2px solid var(--harbour); outline-offset: 1px; }
+footer{background:var(--sea);color:#cfe2ec;text-align:center;padding:28px 16px calc(28px + env(safe-area-inset-bottom,0px));font-size:14px}
 
-  .body { display: flex; flex-direction: column; gap: 10px; padding: 16px 20px 22px; flex: 1; }
-  .brand {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--harbour);
-  }
-  .name { margin: -4px 0 0; font-size: 18px; line-height: 1.45; letter-spacing: .02em; }
-  .name small { display: block; font-size: 13px; font-weight: 500; color: var(--ink-soft); margin-top: 2px; }
-  .desc { margin: 0; font-size: 15px; color: #3b4852; }
-  .note {
-    display: flex;
-    gap: 8px;
-    margin-top: auto;
-    padding: 10px 12px;
-    font-size: 14px;
-    line-height: 1.6;
-    border-radius: 12px;
-    background: var(--note-bg);
-    color: var(--note-ink);
-  }
-  .note::before { content: "✎"; flex: none; }
-  .note.warn { background: var(--warn-bg); color: var(--warn-ink); }
-  .note.warn::before { content: "!"; font-weight: 800; width: 1em; text-align: center; }
-
-  /* skeleton cards (伴手禮 待補) */
-  .card.skeleton .frame { cursor: default; }
-  .sk-line { height: 12px; border-radius: 6px; background: #efe9e0; }
-  .sk-line.w40 { width: 40%; } .sk-line.w70 { width: 70%; } .sk-line.w90 { width: 90%; } .sk-line.w60 { width: 60%; }
-  .sk-line.h18 { height: 18px; }
-  .coming {
-    margin: 0 4px 18px;
-    padding: 14px 16px;
-    font-size: 14px;
-    color: var(--ink-soft);
-    background: var(--harbour-soft);
-    border-radius: 14px;
-  }
-
-  .more {
-    margin-top: 28px;
-    text-align: center;
-    font-size: 13px;
-    color: var(--ink-faint);
-    letter-spacing: .08em;
-  }
-
-  footer {
-    padding: 24px 16px calc(32px + env(safe-area-inset-bottom));
-    text-align: center;
-    font-size: 12px;
-    color: var(--ink-faint);
-  }
-
-  /* ---------- Lightbox ---------- */
-  .lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    padding: 24px;
-    background: rgba(14,20,24,.9);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity .25s, visibility .25s;
-  }
-  .lightbox.open { opacity: 1; visibility: visible; }
-  .lightbox img {
-    max-width: min(92vw, 960px);
-    max-height: 78vh;
-    border-radius: 12px;
-    object-fit: contain;
-  }
-  .lightbox p { margin: 0; color: #e8edf0; font-size: 14px; text-align: center; }
-  .lb-btn {
-    position: absolute;
-    width: 44px; height: 44px;
-    display: grid; place-items: center;
-    border: 0;
-    border-radius: 50%;
-    background: rgba(255,255,255,.12);
-    color: #fff;
-    font-size: 22px;
-    cursor: pointer;
-  }
-  .lb-btn:hover { background: rgba(255,255,255,.22); }
-  .lb-close { top: calc(16px + env(safe-area-inset-top)); right: 16px; }
-  .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
-  .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
-
-  @media (max-width: 600px) {
-    .hero { padding-top: calc(36px + env(safe-area-inset-top)); padding-bottom: 20px; }
-    .grid { grid-template-columns: 1fr; gap: 18px; }
-    .body { padding: 14px 16px 18px; }
-    .lb-prev, .lb-next { top: auto; bottom: calc(20px + env(safe-area-inset-bottom)); transform: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-  }
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:rgba(6,14,20,.92);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.lb.open{opacity:1;visibility:visible}
+.lb img{max-width:min(92vw,960px);max-height:76vh;border-radius:14px;object-fit:contain}
+.lb .cover{position:relative;inset:auto;width:min(86vw,560px);aspect-ratio:4/3;border-radius:18px}
+.lb p{margin:0;color:#e8edf0;font-size:15px;text-align:center;max-width:40em}
+.lbb{position:absolute;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:24px;cursor:pointer}
+.lbb:hover{background:rgba(255,255,255,.26)}
+.lbb:focus-visible{outline:2px solid #fff}
+#lbx{top:16px;right:16px}#lbp{left:16px;top:50%;transform:translateY(-50%)}#lbn{right:16px;top:50%;transform:translateY(-50%)}
+@media(max-width:600px){#lbp,#lbn{top:auto;bottom:24px;transform:none}.tab{padding:8px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <span class="eyebrow">Sydney Guide</span>
-  <h1>雪梨攻略</h1>
-  <p>超市零食私心清單 &amp; 伴手禮整理，逛 Coles、Woolworths 時打開就對了。</p>
+<header>
+  <div class="intro">
+    <h1>雪梨攻略</h1>
+    <p>逛 Coles、Woolworths 時打開這頁：我私心最愛的澳洲零食，和帶回台灣送人的伴手禮。</p>
+  </div>
+  <svg class="scene" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-label="雪梨港灣插畫：港灣大橋與歌劇院" role="img">
+    <defs>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7fa3"/><stop offset="1" stop-color="#0f4c6e"/></linearGradient>
+      <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9e2d6"/></linearGradient>
+      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b9a4"/><stop offset="1" stop-color="#d9a996"/></linearGradient>
+    </defs>
+    <!-- sun -->
+    <circle cx="1130" cy="150" r="70" fill="#ffb27a" opacity=".85"/>
+    <circle cx="1130" cy="150" r="110" fill="#ffc79c" opacity=".35"/>
+    <!-- far skyline -->
+    <g fill="url(#far)">
+      <rect x="760" y="170" width="38" height="150"/><rect x="805" y="130" width="46" height="190"/><rect x="858" y="190" width="30" height="130"/>
+      <rect x="895" y="110" width="40" height="210"/><rect x="942" y="160" width="52" height="160"/><rect x="1000" y="200" width="34" height="120"/>
+      <rect x="1040" y="140" width="44" height="180"/><rect x="1180" y="180" width="40" height="140"/><rect x="1226" y="150" width="36" height="170"/>
+      <rect x="1268" y="200" width="60" height="120"/>
+      <rect x="1094" y="60" width="10" height="260"/><circle cx="1099" cy="110" r="18"/>
+    </g>
+    <!-- harbour bridge -->
+    <g fill="#24384a">
+      <path d="M0 262 Q 330 40 660 262 L 640 262 Q 330 70 20 262 Z"/>
+      <rect x="0" y="252" width="690" height="12"/>
+      <rect x="40" y="200" width="44" height="120" rx="3"/><rect x="580" y="200" width="44" height="120" rx="3"/>
+      <rect x="36" y="196" width="52" height="8"/><rect x="576" y="196" width="52" height="8"/>
+    </g>
+    <g stroke="#24384a" stroke-width="3">
+      <line x1="140" y1="190" x2="140" y2="252"/><line x1="200" y1="150" x2="200" y2="252"/><line x1="260" y1="122" x2="260" y2="252"/>
+      <line x1="330" y1="112" x2="330" y2="252"/><line x1="400" y1="122" x2="400" y2="252"/><line x1="460" y1="150" x2="460" y2="252"/><line x1="520" y1="190" x2="520" y2="252"/>
+    </g>
+    <!-- water -->
+    <rect x="0" y="300" width="1440" height="120" fill="url(#sea)"/>
+    <!-- opera house podium -->
+    <path d="M560 312 L1010 312 L1030 336 L540 336 Z" fill="#d8c6ad"/>
+    <path d="M540 336 L1030 336 L1030 344 L540 344 Z" fill="#b9a68c"/>
+    <!-- opera house shells: base, shadow plane, light edge -->
+    <g>
+      <path d="M600 312 Q 640 200 720 168 Q 700 250 700 312 Z" fill="url(#shell)"/>
+      <path d="M660 312 Q 690 240 720 168 Q 700 250 700 312 Z" fill="#cfc4b4"/>
+      <path d="M690 312 Q 740 170 840 130 Q 810 230 812 312 Z" fill="url(#shell)"/>
+      <path d="M770 312 Q 800 220 840 130 Q 810 230 812 312 Z" fill="#cfc4b4"/>
+      <path d="M800 312 Q 860 200 950 186 Q 920 250 924 312 Z" fill="url(#shell)"/>
+      <path d="M880 312 Q 905 245 950 186 Q 920 250 924 312 Z" fill="#cfc4b4"/>
+      <path d="M910 312 Q 950 260 1000 252 Q 985 285 990 312 Z" fill="url(#shell)"/>
+      <path d="M600 312 Q 640 200 720 168" fill="none" stroke="#fff" stroke-width="2"/>
+      <path d="M690 312 Q 740 170 840 130" fill="none" stroke="#fff" stroke-width="2"/>
+    </g>
+    <!-- reflections -->
+    <g stroke="#ffffff" stroke-linecap="round" opacity=".35">
+      <line x1="640" y1="360" x2="760" y2="360" stroke-width="3"/><line x1="700" y1="378" x2="880" y2="378" stroke-width="3"/>
+      <line x1="820" y1="396" x2="940" y2="396" stroke-width="2"/><line x1="1060" y1="352" x2="1200" y2="352" stroke-width="3" stroke="#ffc79c"/>
+      <line x1="1090" y1="372" x2="1170" y2="372" stroke-width="2" stroke="#ffc79c"/><line x1="160" y1="350" x2="300" y2="350" stroke-width="2"/>
+      <line x1="80" y1="388" x2="200" y2="388" stroke-width="2"/>
+    </g>
+    <!-- ferry -->
+    <g transform="translate(1210 318)">
+      <path d="M0 14 L120 14 L110 30 L10 30 Z" fill="#1f6f3f"/>
+      <rect x="18" y="0" width="80" height="14" rx="2" fill="#f2c94c"/>
+      <rect x="26" y="4" width="64" height="5" fill="#24384a" opacity=".6"/>
+      <rect x="54" y="-12" width="10" height="12" fill="#1f6f3f"/>
+    </g>
+  </svg>
 </header>
 
-<nav class="tabbar" id="tabbar">
-  <div class="tabs" role="tablist" data-active="0" id="tabs">
-    <span class="pill" aria-hidden="true"></span>
-    <button class="tab" role="tab" id="tab-snacks" aria-controls="panel-snacks" aria-selected="true">私心推薦零食</button>
-    <button class="tab" role="tab" id="tab-gifts" aria-controls="panel-gifts" aria-selected="false" tabindex="-1">熱門伴手禮</button>
+<nav aria-label="分頁">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-snacks" aria-controls="snacks" aria-selected="true">私心推薦零食<b id="n-snacks"></b></button>
+    <button class="tab" role="tab" id="t-gifts" aria-controls="gifts" aria-selected="false" tabindex="-1">熱門伴手禮<b>整理中</b></button>
   </div>
 </nav>
 
 <main>
-  <section class="panel" id="panel-snacks" role="tabpanel" aria-labelledby="tab-snacks">
-    <div class="panel-head">
+  <section class="panel" id="snacks" role="tabpanel" aria-labelledby="t-snacks">
+    <div class="lede">
       <h2>私心推薦零食</h2>
-      <span id="snack-count"></span>
+      <p>都是超市就買得到的，口味偶爾會換，看到就抓吧。點照片可以放大。</p>
     </div>
-    <div class="grid" id="snack-grid"></div>
-    <p class="more">— 後續零食組別持續新增中 —</p>
+    <div class="grid" id="g-snacks"></div>
+    <p class="more">後續零食組別持續新增中</p>
   </section>
 
-  <section class="panel" id="panel-gifts" role="tabpanel" aria-labelledby="tab-gifts" hidden>
-    <div class="panel-head">
+  <section class="panel" id="gifts" role="tabpanel" aria-labelledby="t-gifts" hidden>
+    <div class="lede">
       <h2>熱門伴手禮</h2>
-      <span id="gift-count"></span>
+      <p>清單整理中，之後會陸續補上。</p>
     </div>
-    <p class="coming">伴手禮清單整理中，敬請期待 🎁</p>
-    <div class="grid" id="gift-grid"></div>
+    <div class="grid" id="g-gifts"></div>
   </section>
 </main>
 
 <footer>雪梨攻略 · 個人整理，口味與入境規定請以當下為準</footer>
 
-<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="圖片檢視">
-  <button class="lb-btn lb-close" id="lb-close" aria-label="關閉">✕</button>
-  <button class="lb-btn lb-prev" id="lb-prev" aria-label="上一張">‹</button>
-  <img id="lb-img" alt="">
-  <p id="lb-cap"></p>
-  <button class="lb-btn lb-next" id="lb-next" aria-label="下一張">›</button>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="圖片檢視" aria-hidden="true">
+  <button class="lbb" id="lbx" aria-label="關閉">✕</button>
+  <button class="lbb" id="lbp" aria-label="上一張">‹</button>
+  <div id="lbm"></div>
+  <p id="lbc"></p>
+  <button class="lbb" id="lbn" aria-label="下一張">›</button>
 </div>
 
 <script>
-/* =========================================================
-   圖片放置方式：
-   把照片放進 sydney/images/ 資料夾，檔名用編號即可，
-   例如 images/IMG_0535.jpg（也支援 .jpeg / .png / .webp，大小寫皆可）。
-   找不到照片時會自動顯示預留位。
-   ========================================================= */
-const IMG_DIR = 'images/';
-const IMG_EXTS = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'];
+{
+/* 照片：放進 images/ 資料夾，以編號命名，例如 images/IMG_0535.jpg
+   （.jpeg / .png / .webp 也可以，大小寫皆可）。沒有照片時顯示包裝色塊。 */
+const DIR = 'images/';
+const EXTS = ['jpg','jpeg','png','webp','JPG','JPEG','PNG'];
 
-/* =========================================================
-   私心推薦零食 —— 新增組別只要在陣列最後加一筆
-   note.type: 'note'（一般註記）或 'warn'（提醒）
-   ========================================================= */
+/* 新增零食：在陣列最後加一筆。
+   c = 色塊底色（約略包裝色），t = 色塊文字色（淺底時填深色）
+   tags 裡 hot:true 的會用珊瑚色標示
+   note.warn = true 時用紅色提醒樣式 */
 const SNACKS = [
-  {
-    brand: 'Darrell Lea',
-    name: '巧克力磚系列',
-    images: [
-      { id: 'IMG_0535', label: '系列圖' },
-      { id: 'IMG_0536', label: 'Cookies & Cream White Chocolate' },
-      { id: 'IMG_0543', label: 'Bullets Raspberry White Chocolate' },
-    ],
-    desc: '很喜歡的系列，最喜歡的是這兩個～但口味有時會換，可依個人喜好。',
-    note: { text: '很甜但很快樂', type: 'note' },
-  },
-  {
-    brand: "Arnott's",
-    name: '餅乾',
-    sub: 'Monte Carlo / Assorted Creams',
-    images: [
-      { id: 'IMG_0547', label: 'Monte Carlo' },
-      { id: 'IMG_0546', label: 'Assorted Creams 綜合包裝' },
-    ],
-    desc: '澳洲點心品牌，但草莓口味的這個很好吃！或也有綜合包裝。',
-  },
-  {
-    brand: 'Uncle Tobys',
-    name: 'LeSnak 沾醬餅乾系列',
-    images: [
-      { id: 'IMG_0548', label: 'Tasty Cheese、Cheesy Vegemite、Cheddar Cheese、French Onion' },
-    ],
-    desc: '這個有好多口味～是沾醬餅乾，但最喜歡起司的！',
-    note: { text: '之前我有帶好多回台灣，但剛剛發現現在好像不能帶～可是很好吃可以在當地買來試試！', type: 'warn' },
-  },
-  {
-    brand: "Arnott's",
-    name: 'Shapes 烘烤餅乾系列',
-    images: [
-      { id: 'IMG_0549', label: '15 入綜合小包裝：Pizza、Barbecue、Mini Chicken Crimpy' },
-      { id: 'IMG_0550', label: '多口味盒裝：Nacho Cheese、Chicken Parmi、Barbecue、Ultimate Cheese、Wicked Sweet Chilli、Epic Garlic Bread、Vegemite & Cheese' },
-    ],
-    desc: '這應該算很有名的烘烤餅乾～我一般般，但好像又是必試？烤雞比較經典！或都想吃的話有賣小包小包的～或想當伴手禮也是個選項！',
-  },
-  {
-    brand: 'Sunbites',
-    name: 'Grain Waves',
-    sub: 'Sour Cream & Chives 酸奶洋蔥口味',
-    images: [
-      { id: 'IMG_0551', label: '170g 大包裝' },
-      { id: 'IMG_0552', label: '8 小包盒裝' },
-    ],
-    desc: '這個就不多說了！必吃！其他口味都還好～另外他也有小包裝的～我回台灣買了好多盒',
-  },
-  {
-    brand: 'Cadbury',
-    name: 'Dairy Milk Caramello Koala',
-    sub: '無尾熊焦糖牛奶巧克力',
-    images: [
-      { id: 'IMG_0538', label: '35g 單包裝' },
-    ],
-    desc: '也是伴手禮系列～他也有袋鼠的，是巧克力裡面包焦糖的樣子！挺好吃的，但我覺得無尾熊已經很甜了，袋鼠又更甜了ಠ_ಠ',
-  },
-  {
-    brand: 'The Natural Confectionery Co.',
-    name: 'Fruit Salad Soft Jellies',
-    sub: '綜合水果軟糖',
-    images: [
-      { id: 'IMG_0541', label: '220g 單包裝' },
-    ],
-    desc: '是算健康的軟糖～可以試試，因為我喜歡軟糖所以推推，但如果本身還好可跳過！（有這種酸粉的也有一般的～要小包裝的也有！）',
-  },
-  {
-    brand: 'Coles',
-    name: 'Lamington Fingers',
-    sub: '拉明頓蛋糕',
-    images: [
-      { id: 'IMG_0553', label: '18 入／350g 盒裝' },
-    ],
-    desc: '椰子絲蛋糕～是澳洲經典甜點，但椰子味很重，喜歡不喜歡很看個人（我喜歡）',
-  },
-  {
-    brand: 'Pods',
-    name: 'Mars',
-    sub: '焦糖夾心巧克力餅乾',
-    images: [
-      { id: 'IMG_0554', label: '160g 袋裝' },
-    ],
-    desc: '也是包餡巧克力，其實這類零食都好像～但就是會不知不覺一直吃⋯（也是電影院常見零食）',
-  },
+  { brand:'Darrell Lea', name:'巧克力磚系列', c:'#c2185b',
+    tags:[{t:'私心最愛',hot:true},{t:'很甜'}],
+    images:[{id:'IMG_0535',label:'系列圖'},{id:'IMG_0536',label:'Cookies & Cream White Chocolate'},{id:'IMG_0543',label:'Bullets Raspberry White Chocolate'}],
+    desc:'很喜歡的系列，最喜歡的是這兩個～但口味有時會換，可依個人喜好。',
+    note:{text:'很甜但很快樂'} },
+  { brand:"Arnott's", name:'Monte Carlo / Assorted Creams', c:'#b3122e',
+    tags:[{t:'草莓口味推'}],
+    images:[{id:'IMG_0547',label:'Monte Carlo'},{id:'IMG_0546',label:'Assorted Creams 綜合包裝'}],
+    desc:'澳洲點心品牌，但草莓口味的這個很好吃！或也有綜合包裝。' },
+  { brand:'Uncle Tobys', name:'LeSnak 沾醬餅乾系列', c:'#f2b705', t:'#3a2a00',
+    tags:[{t:'起司口味最愛'},{t:'當地吃'}],
+    images:[{id:'IMG_0548',label:'Tasty Cheese、Cheesy Vegemite、Cheddar Cheese、French Onion'}],
+    desc:'這個有好多口味～是沾醬餅乾，但最喜歡起司的！',
+    note:{text:'之前我有帶好多回台灣，但剛剛發現現在好像不能帶～可是很好吃可以在當地買來試試！',warn:true} },
+  { brand:"Arnott's", name:'Shapes 烘烤餅乾系列', c:'#e2571e',
+    tags:[{t:'經典必試'},{t:'可當伴手禮'}],
+    images:[{id:'IMG_0549',label:'15 入綜合小包裝：Pizza、Barbecue、Mini Chicken Crimpy'},{id:'IMG_0550',label:'多口味盒裝：Nacho Cheese、Chicken Parmi、Barbecue、Ultimate Cheese、Wicked Sweet Chilli、Epic Garlic Bread、Vegemite & Cheese'}],
+    desc:'這應該算很有名的烘烤餅乾～我一般般，但好像又是必試？烤雞比較經典！或都想吃的話有賣小包小包的～或想當伴手禮也是個選項！' },
+  { brand:'Sunbites', name:'Grain Waves', sub:'Sour Cream & Chives 酸奶洋蔥口味', c:'#1f7a5a',
+    tags:[{t:'必吃',hot:true},{t:'有小包裝'}],
+    images:[{id:'IMG_0551',label:'170g 大包裝'},{id:'IMG_0552',label:'8 小包盒裝'}],
+    desc:'這個就不多說了！必吃！其他口味都還好～另外他也有小包裝的～我回台灣買了好多盒' },
+  { brand:'Cadbury', name:'Caramello Koala', sub:'無尾熊焦糖牛奶巧克力', c:'#4a1d6e',
+    tags:[{t:'可當伴手禮'},{t:'很甜'}],
+    images:[{id:'IMG_0538',label:'35g 單包裝'}],
+    desc:'也是伴手禮系列～他也有袋鼠的，是巧克力裡面包焦糖的樣子！挺好吃的，但我覺得無尾熊已經很甜了，袋鼠又更甜了ಠ_ಠ' },
+  { brand:'The Natural Confectionery Co.', name:'Fruit Salad Soft Jellies', sub:'綜合水果軟糖', c:'#ff6f61',
+    tags:[{t:'軟糖控'}],
+    images:[{id:'IMG_0541',label:'220g 單包裝'}],
+    desc:'是算健康的軟糖～可以試試，因為我喜歡軟糖所以推推，但如果本身還好可跳過！（有這種酸粉的也有一般的～要小包裝的也有！）' },
+  { brand:'Coles', name:'Lamington Fingers', sub:'拉明頓蛋糕', c:'#5b3420',
+    tags:[{t:'澳洲經典甜點'},{t:'椰子控'}],
+    images:[{id:'IMG_0553',label:'18 入／350g 盒裝'}],
+    desc:'椰子絲蛋糕～是澳洲經典甜點，但椰子味很重，喜歡不喜歡很看個人（我喜歡）' },
+  { brand:'Pods', name:'Mars', sub:'焦糖夾心巧克力餅乾', c:'#1c1c1c',
+    tags:[{t:'會一直吃'}],
+    images:[{id:'IMG_0554',label:'160g 袋裝'}],
+    desc:'也是包餡巧克力，其實這類零食都好像～但就是會不知不覺一直吃⋯（也是電影院常見零食）' },
 ];
 
-/* =========================================================
-   熱門伴手禮 —— 待補資料，格式與上方相同。
-   補上後即會取代空白卡片。
-   ========================================================= */
+/* 熱門伴手禮：待補，格式同上；補上資料後空白卡片會自動消失 */
 const GIFTS = [];
-const GIFT_PLACEHOLDERS = 6;
+const GHOSTS = 6;
 
-/* ---------- helpers ---------- */
-const $ = (s, el = document) => el.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const pad = n => String(n).padStart(2, '0');
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const CAMERA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+/* find which extension exists; cached as a promise per id */
+const found = {};
+const locate = id => found[id] ??= new Promise(res => {
+  let i = 0;
+  const next = () => {
+    if (i >= EXTS.length) return res(null);
+    const src = DIR + id + '.' + EXTS[i++];
+    const p = new Image();
+    p.onload = () => res(src); p.onerror = next; p.src = src;
+  };
+  next();
+});
 
-function placeholderHTML(img) {
-  return `<div class="ph">${CAMERA}<b>${esc(img.id)}</b><small>${esc(img.label || '')}</small></div>`;
-}
+const coverHTML = (item, im) => `
+  <div class="cover" style="--c:${esc(item.c)};--t:${esc(item.t || '#fff')}">
+    <div><div class="br">${esc(item.brand)}</div></div>
+    <div><div class="pn">${esc(item.name)}</div>${im.label ? `<div class="vl">${esc(im.label)}</div>` : ''}</div>
+    <span class="id">照片待補 · ${esc(im.id)}</span>
+  </div>`;
 
-/* 依序嘗試副檔名；全部失敗則保留預留位。結果快取供縮圖與燈箱共用 */
-const resolved = {};
-function loadInto(container, img) {
-  container.innerHTML = placeholderHTML(img);
-  const done = src => {
+const fill = (el, item, im) => {
+  el.innerHTML = coverHTML(item, im);
+  locate(im.id).then(src => {
     if (!src) return;
-    const el = new Image();
-    el.src = src;
-    el.alt = img.label || img.id;
-    el.loading = 'lazy';
-    container.prepend(el);
-    const ph = $('.ph', container);
-    if (ph) ph.remove();
-  };
-  if (img.id in resolved) {
-    if (resolved[img.id] instanceof Promise) resolved[img.id].then(done);
-    else done(resolved[img.id]);
-    return;
-  }
-  resolved[img.id] = new Promise(res => {
-    let i = 0;
-    const tryNext = () => {
-      if (i >= IMG_EXTS.length) return res(null);
-      const src = `${IMG_DIR}${img.id}.${IMG_EXTS[i++]}`;
-      const probe = new Image();
-      probe.onload = () => res(src);
-      probe.onerror = tryNext;
-      probe.src = src;
-    };
-    tryNext();
-  }).then(src => (resolved[img.id] = src));
-  resolved[img.id].then(done);
-}
+    const img = new Image();
+    img.src = src; img.alt = item.brand + ' ' + item.name + (im.label ? '：' + im.label : '');
+    el.replaceChildren(img);
+  });
+};
 
-/* ---------- render cards ---------- */
-function renderCard(item, index) {
-  const card = document.createElement('article');
-  card.className = 'card';
-  const multi = item.images.length > 1;
-  card.innerHTML = `
+const card = (item) => {
+  const el = document.createElement('article');
+  el.className = 'card';
+  const n = item.images.length;
+  el.innerHTML = `
     <div class="media">
-      <span class="badge">${pad(index + 1)}</span>
-      <div class="frame" role="button" tabindex="0" aria-label="放大圖片"></div>
-      <div class="caption"><span></span></div>
+      <div class="slides">${item.images.map((im, i) => `<button class="slide" data-i="${i}" aria-label="放大：${esc(im.label || im.id)}"></button>`).join('')}</div>
+      <div class="cap"></div>
+      ${n > 1 ? `<div class="dots">${item.images.map((im, i) => `<button class="dot" data-i="${i}" aria-label="第 ${i + 1} 張：${esc(im.label)}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}
     </div>
-    ${multi ? `<div class="thumbs" role="tablist" aria-label="切換圖片">${item.images.map((im, i) =>
-      `<button class="thumb" data-i="${i}" aria-label="${esc(im.label)}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}
     <div class="body">
-      <div class="brand">${esc(item.brand)}</div>
-      <h3 class="name">${esc(item.name)}${item.sub ? `<small>${esc(item.sub)}</small>` : ''}</h3>
+      ${item.tags?.length ? `<div class="tags">${item.tags.map(t => `<span class="tag${t.hot ? ' hot' : ''}">${esc(t.t)}</span>`).join('')}</div>` : ''}
+      <h3>${esc(item.brand)} ${esc(item.name)}${item.sub ? `<span>${esc(item.sub)}</span>` : ''}</h3>
       <p class="desc">${esc(item.desc)}</p>
-      ${item.note ? `<div class="note ${item.note.type === 'warn' ? 'warn' : ''}">${esc(item.note.text)}</div>` : ''}
+      ${item.note ? `<div class="note${item.note.warn ? ' warn' : ''}">${item.note.warn ? '<strong>注意</strong>' : ''}${esc(item.note.text)}</div>` : ''}
     </div>`;
-
-  const frame = $('.frame', card);
-  const cap = $('.caption span', card);
-  let current = 0;
-  const show = i => {
-    current = i;
-    const im = item.images[i];
-    loadInto(frame, im);
-    cap.textContent = im.label;
-    cap.parentElement.style.display = im.label ? '' : 'none';
-    card.querySelectorAll('.thumb').forEach((t, k) => t.setAttribute('aria-current', k === i));
+  const slides = $('.slides', el), cap = $('.cap', el);
+  const dots = [...el.querySelectorAll('.dot')];
+  let cur = 0;
+  const mark = i => {
+    cur = i;
+    cap.textContent = n > 1 ? item.images[i].label : '';
+    dots.forEach((d, k) => d.setAttribute('aria-current', k === i));
   };
-  show(0);
-
-  card.querySelectorAll('.thumb').forEach((t, k) => {
-    loadInto(t, item.images[k]);
-    t.addEventListener('click', () => show(k));
+  [...slides.children].forEach((s, i) => {
+    fill(s, item, item.images[i]);
+    s.addEventListener('click', () => LB.open(item, i));
   });
-
-  const open = () => Lightbox.open(item, current);
-  frame.addEventListener('click', open);
-  frame.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-
-  /* 手機左右滑動切換 */
-  if (multi) {
-    let x0 = null;
-    frame.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-    frame.addEventListener('touchend', e => {
-      if (x0 === null) return;
-      const dx = e.changedTouches[0].clientX - x0;
-      x0 = null;
-      if (Math.abs(dx) > 40) show((current + (dx < 0 ? 1 : -1) + item.images.length) % item.images.length);
-    });
-  }
-  return card;
-}
-
-function renderSkeleton(index) {
-  const card = document.createElement('article');
-  card.className = 'card skeleton';
-  card.innerHTML = `
-    <div class="media">
-      <span class="badge">${pad(index + 1)}</span>
-      <div class="frame"><div class="ph">${CAMERA}<b>待補照片</b></div></div>
-    </div>
-    <div class="body">
-      <div class="sk-line w40"></div>
-      <div class="sk-line h18 w70"></div>
-      <div class="sk-line w90"></div>
-      <div class="sk-line w60"></div>
-    </div>`;
-  return card;
-}
-
-const snackGrid = $('#snack-grid');
-SNACKS.forEach((s, i) => snackGrid.appendChild(renderCard(s, i)));
-$('#snack-count').textContent = `共 ${SNACKS.length} 組`;
-
-const giftGrid = $('#gift-grid');
-if (GIFTS.length) {
-  $('.coming').remove();
-  GIFTS.forEach((g, i) => giftGrid.appendChild(renderCard(g, i)));
-  $('#gift-count').textContent = `共 ${GIFTS.length} 項`;
-} else {
-  for (let i = 0; i < GIFT_PLACEHOLDERS; i++) giftGrid.appendChild(renderSkeleton(i));
-  $('#gift-count').textContent = '整理中';
-}
-
-/* ---------- tabs ---------- */
-const tabsEl = $('#tabs');
-const tabs = [...tabsEl.querySelectorAll('.tab')];
-const panels = [$('#panel-snacks'), $('#panel-gifts')];
-const HASHES = ['#snacks', '#gifts'];
-
-function selectTab(i, { focus = false, push = true } = {}) {
-  tabs.forEach((t, k) => {
-    t.setAttribute('aria-selected', k === i);
-    t.tabIndex = k === i ? 0 : -1;
-    panels[k].hidden = k !== i;
+  dots.forEach((d, i) => d.addEventListener('click', () => slides.scrollTo({ left: slides.clientWidth * i, behavior: 'smooth' })));
+  slides.addEventListener('scroll', () => {
+    const i = Math.round(slides.scrollLeft / slides.clientWidth);
+    if (i !== cur) mark(i);
+  }, { passive: true });
+  slides.addEventListener('keydown', e => {
+    if (n < 2 || !/Arrow(Left|Right)/.test(e.key)) return;
+    e.preventDefault();
+    const i = Math.max(0, Math.min(n - 1, cur + (e.key === 'ArrowRight' ? 1 : -1)));
+    slides.scrollTo({ left: slides.clientWidth * i, behavior: 'smooth' });
+    slides.children[i].focus({ preventScroll: true });
   });
-  tabsEl.dataset.active = i;
+  mark(0);
+  return el;
+};
+
+const GIFT_SVG = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="10" y="26" width="44" height="30" rx="3"/><rect x="6" y="18" width="52" height="10" rx="2"/><path d="M32 18v38"/><path d="M32 18c-4-10-16-10-14-2 1 3 8 3 14 2zM32 18c4-10 16-10 14-2-1 3-8 3-14 2z"/></svg>';
+
+const gs = $('#g-snacks');
+SNACKS.forEach(s => gs.appendChild(card(s)));
+$('#n-snacks').textContent = SNACKS.length;
+
+const gg = $('#g-gifts');
+if (GIFTS.length) GIFTS.forEach(g => gg.appendChild(card(g)));
+else gg.innerHTML = Array.from({ length: GHOSTS }, () => `<div class="ghost">${GIFT_SVG}<span>待補</span></div>`).join('');
+
+/* tabs, routed on #snacks / #gifts */
+const tabs = [$('#t-snacks'), $('#t-gifts')];
+const panels = [$('#snacks'), $('#gifts')];
+const select = (i, focus) => {
+  tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; });
   if (focus) tabs[i].focus();
-  if (push) history.replaceState(null, '', HASHES[i]);
-  const bar = $('#tabbar');
-  if (window.scrollY > bar.offsetTop) window.scrollTo({ top: bar.offsetTop, behavior: 'smooth' });
-}
+  const nav = $('nav');
+  if (scrollY > nav.offsetTop) scrollTo({ top: nav.offsetTop });
+};
+const fromHash = () => select(location.hash === '#gifts' ? 1 : 0);
 tabs.forEach((t, i) => {
-  t.addEventListener('click', () => selectTab(i));
+  t.addEventListener('click', () => { history.replaceState(null, '', i ? '#gifts' : '#snacks'); select(i); });
   t.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-      e.preventDefault();
-      selectTab((i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length, { focus: true });
-    }
+    if (!/Arrow(Left|Right)/.test(e.key)) return;
+    e.preventDefault();
+    const j = 1 - i;
+    history.replaceState(null, '', j ? '#gifts' : '#snacks');
+    select(j, true);
   });
 });
-selectTab(Math.max(0, HASHES.indexOf(location.hash)), { push: false });
+addEventListener('hashchange', fromHash);
+fromHash();
 
-/* sticky 陰影線 */
-const bar = $('#tabbar');
-const onScroll = () => bar.classList.toggle('stuck', window.scrollY > bar.offsetTop - 1 && window.scrollY > 0);
-window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
-
-/* ---------- lightbox ---------- */
-const Lightbox = (() => {
-  const box = $('#lightbox'), img = $('#lb-img'), cap = $('#lb-cap');
-  const prev = $('#lb-prev'), next = $('#lb-next');
-  let item = null, i = 0, lastFocus = null;
-
-  async function show() {
-    const im = item.images[i];
-    if (!(im.id in resolved)) loadInto(document.createElement('div'), im);
-    const src = await resolved[im.id];
-    img.style.display = src ? '' : 'none';
-    if (src) { img.src = src; img.alt = im.label || im.id; }
-    const multi = item.images.length > 1;
-    cap.textContent = `${item.brand} ${item.name}${im.label ? '｜' + im.label : ''}${src ? '' : '（照片待補：' + im.id + '）'}${multi ? `　${i + 1} / ${item.images.length}` : ''}`;
-    prev.style.display = next.style.display = multi ? '' : 'none';
-  }
-  function open(it, idx) {
-    item = it; i = idx; lastFocus = document.activeElement;
-    show();
-    box.classList.add('open');
-    box.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    $('#lb-close').focus();
-  }
-  function close() {
-    box.classList.remove('open');
-    box.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (lastFocus) lastFocus.focus();
-  }
+/* lightbox */
+const LB = (() => {
+  const box = $('#lb'), m = $('#lbm'), c = $('#lbc'), p = $('#lbp'), nx = $('#lbn');
+  let item, i, back;
+  const show = () => {
+    const im = item.images[i], n = item.images.length;
+    fill(m, item, im);
+    c.textContent = `${item.brand} ${item.name}${im.label ? '｜' + im.label : ''}${n > 1 ? `（${i + 1} / ${n}）` : ''}`;
+    p.hidden = nx.hidden = n < 2;
+  };
   const step = d => { i = (i + d + item.images.length) % item.images.length; show(); };
-
-  $('#lb-close').addEventListener('click', close);
-  prev.addEventListener('click', e => { e.stopPropagation(); step(-1); });
-  next.addEventListener('click', e => { e.stopPropagation(); step(1); });
+  const close = () => { box.classList.remove('open'); box.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; back?.focus(); };
+  $('#lbx').addEventListener('click', close);
+  p.addEventListener('click', () => step(-1));
+  nx.addEventListener('click', () => step(1));
   box.addEventListener('click', e => { if (e.target === box) close(); });
-  document.addEventListener('keydown', e => {
+  addEventListener('keydown', e => {
     if (!box.classList.contains('open')) return;
     if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft' && item.images.length > 1) step(-1);
-    if (e.key === 'ArrowRight' && item.images.length > 1) step(1);
+    if (item.images.length > 1 && e.key === 'ArrowLeft') step(-1);
+    if (item.images.length > 1 && e.key === 'ArrowRight') step(1);
   });
   let x0 = null;
   box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
@@ -722,8 +421,9 @@ const Lightbox = (() => {
     const dx = e.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
   });
-  return { open };
+  return { open(it, k) { item = it; i = k; back = document.activeElement; show(); box.classList.add('open'); box.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; $('#lbx').focus(); } };
 })();
+}
 </script>
 </body>
 </html>
