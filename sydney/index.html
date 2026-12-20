@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>雪梨攻略</title>
-<meta name="claude:search" content="雪梨旅遊攻略單頁：私心推薦的澳洲超市零食清單（含口味很挑人的見仁見智篇）、在地美食補充與熱門伴手禮整理，並附上 Coles 與 Woolworths 兩大超市店型的小提醒。上方是雪梨港灣歌劇院與港灣大橋的插畫，下方以分頁切換零食與伴手禮，每張卡片有包裝色塊或商品照片、品牌、描述與註記。類似旅遊部落格的購物清單或必買清單。">
+<meta name="claude:search" content="雪梨旅遊攻略單頁：私心推薦的澳洲超市零食清單（含口味很挑人的見仁見智篇）、在地美食補充，以及 Chemist 藥妝店的伴手禮（木瓜霜、保健品），並附上 Coles、Woolworths 與 Chemist Warehouse 的小提醒。上方是雪梨港灣歌劇院與港灣大橋的插畫，下方以分頁切換零食、美食與藥妝店，每張卡片有包裝色塊或商品照片、品牌、描述與註記。類似旅遊部落格的購物清單或必買清單。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@500;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light dark;
@@ -177,6 +177,40 @@ footer{background:var(--sea);color:#cfe2ec;text-align:center;padding:28px 16px c
   .ghost svg{width:36px;height:36px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- playful theme ---------- */
+:root{
+  --bg:light-dark(#eef8ff,#0c1a24);
+  --sun:#ffd23f;
+  --pop:#ff5a3c;
+  --sky:#1e9ccc;
+}
+body{background:var(--bg) radial-gradient(light-dark(rgba(30,156,204,.10),rgba(255,255,255,.04)) 1.5px,transparent 1.6px) 0 0/22px 22px;font-family:"Fredoka","Noto Sans TC",-apple-system,"PingFang TC",sans-serif}
+.intro h1{color:var(--sky);font-family:"Fredoka","Noto Sans TC",sans-serif;font-weight:700}
+.intro h1::after{content:"";display:block;width:2.4em;height:10px;margin-top:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Cpath d='M0 5 Q5 0 10 5 T20 5 T30 5 T40 5' fill='none' stroke='%23ff5a3c' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/40px 10px repeat-x}
+nav{background:var(--sun);box-shadow:0 4px 0 rgba(0,0,0,.06)}
+.tab{color:#5a4300}
+.tab:hover{color:#2b2000}
+.tab[aria-selected=true]{background:#fff;color:var(--pop);box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.tab b{opacity:.6}
+.lede h2{font-family:"Fredoka","Noto Sans TC",sans-serif;font-weight:700;display:inline-block;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--sun) 70%,transparent) 62%,color-mix(in srgb,var(--sun) 70%,transparent) 92%,transparent 92%)}
+.lede.odd h2{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--pop) 35%,transparent) 62%,color-mix(in srgb,var(--pop) 35%,transparent) 92%,transparent 92%)}
+.shops{background:light-dark(#fff6d6,#2a2610);border:2px dashed light-dark(#f3c84b,#6b5a1a)}
+.card{border-radius:24px;background:color-mix(in srgb,var(--c) 7%,var(--card));border:2px solid color-mix(in srgb,var(--c) 18%,var(--card));box-shadow:0 6px 0 color-mix(in srgb,var(--c) 14%,transparent)}
+@media(hover:hover){.card:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 12px 0 color-mix(in srgb,var(--c) 18%,transparent)}}
+.tag{background:color-mix(in srgb,var(--c) 15%,var(--card));color:color-mix(in srgb,var(--c) 80%,var(--ink))}
+.tag.hot{background:var(--pop);color:#fff;transform:rotate(-2deg)}
+.body h3{font-family:"Fredoka","Noto Sans TC",sans-serif;font-weight:600}
+.media{border-bottom:2px solid color-mix(in srgb,var(--c) 18%,var(--card))}
+.dots{background:color-mix(in srgb,var(--c) 70%,#000)}
+footer{background:var(--sky);color:#fff}
+.more{font-family:"Fredoka","Noto Sans TC",sans-serif;color:var(--sky)}
+@media(max-width:600px){
+  .card{border-radius:18px;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 14%,transparent)}
+  .media{border:0}
+  .slides{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 15%,var(--card))}
+  .shops .chain{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -188,7 +222,7 @@ footer{background:var(--sea);color:#cfe2ec;text-align:center;padding:28px 16px c
   </div>
   <svg class="scene" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-label="雪梨港灣插畫：港灣大橋與歌劇院" role="img">
     <defs>
-      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7fa3"/><stop offset="1" stop-color="#0f4c6e"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd0ea"/><stop offset="1" stop-color="#1e9ccc"/></linearGradient>
       <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9e2d6"/></linearGradient>
       <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b9a4"/><stop offset="1" stop-color="#d9a996"/></linearGradient>
     </defs>
@@ -252,22 +286,22 @@ footer{background:var(--sea);color:#cfe2ec;text-align:center;padding:28px 16px c
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="t-snacks" aria-controls="snacks" aria-selected="true">私心推薦零食<b id="n-snacks"></b></button>
     <button class="tab" role="tab" id="t-food" aria-controls="food" aria-selected="false" tabindex="-1">在地美食<b id="n-food"></b></button>
-    <button class="tab" role="tab" id="t-gifts" aria-controls="gifts" aria-selected="false" tabindex="-1">熱門伴手禮<b>整理中</b></button>
+    <button class="tab" role="tab" id="t-chemist" aria-controls="chemist" aria-selected="false" tabindex="-1">Chemist<b id="n-chemist"></b></button>
   </div>
 </nav>
 
 <main>
-  <section class="shops" aria-label="必知">
-    <p><b>必知</b>　兩大超市 Coles、Woolworths 都有。大型店品項最齊；小型店多在市區或車站旁，營業時間長但零食比較少。</p>
-    <div class="chain"><img class="sign" src="images/sign-coles.webp" alt="Coles 招牌"><span>大型 <b>Coles</b>・小型 <b>Coles Local</b></span></div>
-    <div class="chain"><img class="sign" src="images/sign-woolworths.webp" alt="Woolworths 招牌"><span>大型 <b>Woolworths</b>・小型 <b>Woolworths Metro</b></span></div>
-    <small>兩間每週三都會更新特價，基本上就是很多東西會輪流 1/2 Price XD</small>
-  </section>
   <section class="panel" id="snacks" role="tabpanel" aria-labelledby="t-snacks">
     <div class="lede">
       <h2>私心推薦零食</h2>
       <p>口味偶爾會換，看到喜歡的就抓吧。點照片可以放大。</p>
     </div>
+  <div class="shops" aria-label="必知">
+    <p><b>必知</b>　兩大超市 Coles、Woolworths 都有。大型店品項最齊；小型店多在市區或車站旁，營業時間長但零食比較少。</p>
+    <div class="chain"><img class="sign" src="images/sign-coles.webp" alt="Coles 招牌"><span>大型 <b>Coles</b>・小型 <b>Coles Local</b></span></div>
+    <div class="chain"><img class="sign" src="images/sign-woolworths.webp" alt="Woolworths 招牌"><span>大型 <b>Woolworths</b>・小型 <b>Woolworths Metro</b></span></div>
+    <small>兩間每週三都會更新特價，基本上就是很多東西會輪流 1/2 Price XD</small>
+  </div>
     <div class="grid" id="g-snacks"></div>
     <div class="lede odd">
       <h2>見仁見智篇</h2>
@@ -286,12 +320,15 @@ footer{background:var(--sea);color:#cfe2ec;text-align:center;padding:28px 16px c
     <p class="more">持續補充中</p>
   </section>
 
-  <section class="panel" id="gifts" role="tabpanel" aria-labelledby="t-gifts" hidden>
+  <section class="panel" id="chemist" role="tabpanel" aria-labelledby="t-chemist" hidden>
     <div class="lede">
-      <h2>熱門伴手禮</h2>
-      <p>清單整理中，之後會陸續補上。</p>
+      <h2>Chemist 藥妝店</h2>
+      <p>伴手禮大多在這裡買。</p>
     </div>
-    <div class="grid" id="g-gifts"></div>
+    <div class="shops">
+      <div class="chain"><img class="sign" src="images/sign-chemist.webp" alt="Chemist Warehouse 招牌"><span><b>必知</b>　Chemist 就是澳洲的藥妝店。最大連鎖是 <b>Chemist Warehouse</b>（黃色招牌），價格便宜、市區分店很多，保健品、木瓜霜、保養品都可以在這裡一次買齊。</span></div>
+    </div>
+    <div class="grid" id="g-chemist"></div>
   </section>
 </main>
 
@@ -397,9 +434,18 @@ const FOOD = [
     desc:'雪梨有常被列為必吃的西瓜蛋糕，可以參考～蠻清爽的' },
 ];
 
-/* 熱門伴手禮：待補，格式同上；補上資料後空白卡片會自動消失 */
-const GIFTS = [];
-const GHOSTS = 6;
+/* Chemist 藥妝店（伴手禮） */
+const CHEMIST = [
+  { brand:"Lucas' / Real Paw Paw", name:'木瓜霜', sub:'Papaw Ointment', c:'#d7261e',
+    tags:[{t:'必買',hot:true},{t:'伴手禮'}],
+    images:[{id:'papaw-lucas',label:"Lucas' Papaw Ointment"},{id:'papaw-real',label:'Real Paw Paw Ointment'}],
+    desc:"第一個當然是木瓜霜，雖然大家都推薦 Lucas'（有很多很像它的仿品～不要被騙啦）但它的凡士林味道太重啦，或也可以參考 Real Paw Paw，它就是木瓜味～" },
+  { brand:'Blackmores / Swisse', name:'保健品', c:'#0f6f63',
+    tags:[{t:'送父母'}],
+    images:[{id:'blackmores',label:'Blackmores'},{id:'swisse',label:'Swisse'}],
+    desc:'這個有好多功課可以做，保健品最大牌是 Blackmores、Swisse，跟台灣價差很大～',
+    note:{text:'送父母的好選擇！'} },
+];
 
 const $ = (s, el=document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -493,12 +539,12 @@ const gf = $('#g-food');
 FOOD.forEach(f => gf.appendChild(card(f)));
 $('#n-food').textContent = FOOD.length;
 
-const gg = $('#g-gifts');
-if (GIFTS.length) GIFTS.forEach(g => gg.appendChild(card(g)));
-else gg.innerHTML = Array.from({ length: GHOSTS }, () => `<div class="ghost">${GIFT_SVG}<span>待補</span></div>`).join('');
+const gc = $('#g-chemist');
+CHEMIST.forEach(c => gc.appendChild(card(c)));
+$('#n-chemist').textContent = CHEMIST.length;
 
-/* tabs, routed on #snacks / #food / #gifts */
-const HASH = ['#snacks', '#food', '#gifts'];
+/* tabs, routed on #snacks / #food / #chemist */
+const HASH = ['#snacks', '#food', '#chemist'];
 const tabs = HASH.map(h => $('#t-' + h.slice(1)));
 const panels = HASH.map(h => $(h));
 const select = (i, focus) => {
@@ -509,7 +555,7 @@ const select = (i, focus) => {
   if (scrollY > nav.offsetTop) scrollTo({ top: nav.offsetTop });
 };
 const go = i => { history.replaceState(null, '', HASH[i]); select(i); };
-const fromHash = () => select(Math.max(0, HASH.indexOf(location.hash)));
+const fromHash = () => select(Math.max(0, HASH.indexOf(location.hash === '#gifts' ? '#chemist' : location.hash)));
 tabs.forEach((t, i) => {
   t.addEventListener('click', () => go(i));
   t.addEventListener('keydown', e => {
