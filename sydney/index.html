@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>雪梨攻略</title>
-<meta name="claude:search" content="雪梨旅遊攻略單頁：私心推薦的澳洲超市零食清單與熱門伴手禮整理，並附上 Coles 與 Woolworths 兩大超市店型的小提醒。商品照片去背後浮在品牌色底上。上方是雪梨港灣歌劇院與港灣大橋的插畫，下方以分頁切換零食與伴手禮，每張卡片有包裝色塊或商品照片、品牌、描述與註記。類似旅遊部落格的購物清單或必買清單。">
+<meta name="claude:search" content="雪梨旅遊攻略單頁：私心推薦的澳洲超市零食清單（含口味很挑人的見仁見智篇）與熱門伴手禮整理，並附上 Coles 與 Woolworths 兩大超市店型的小提醒。商品照片去背後浮在品牌色底上。上方是雪梨港灣歌劇院與港灣大橋的插畫，下方以分頁切換零食與伴手禮，每張卡片有包裝色塊或商品照片、品牌、描述與註記。類似旅遊部落格的購物清單或必買清單。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
@@ -59,6 +59,8 @@ main{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 6
 .lede{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:28px}
 .lede h2{margin:0;font:900 clamp(28px,4vw,40px)/1.1 "Noto Sans TC",sans-serif}
 .lede p{margin:0;color:var(--soft);max-width:36em}
+.lede.odd{margin-top:clamp(40px,6vw,64px)}
+.lede.odd p{color:var(--coral);font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px}
 
 /* ---------- card ---------- */
@@ -267,6 +269,11 @@ footer{background:var(--sea);color:#cfe2ec;text-align:center;padding:28px 16px c
       <p>口味偶爾會換，看到喜歡的就抓吧。點照片可以放大。</p>
     </div>
     <div class="grid" id="g-snacks"></div>
+    <div class="lede odd">
+      <h2>見仁見智篇</h2>
+      <p>但都很值得嘗試，人生只有一次！至少要吃一次！</p>
+    </div>
+    <div class="grid" id="g-odd"></div>
     <p class="more">後續零食組別持續新增中</p>
   </section>
 
@@ -339,6 +346,18 @@ const SNACKS = [
     tags:[{t:'會一直吃'}],
     images:[{id:'IMG_0554',label:'160g 袋裝'}],
     desc:'也是包餡巧克力，其實這類零食都好像～但就是會不知不覺一直吃⋯（也是電影院常見零食）' },
+];
+
+/* 見仁見智篇：口味很挑人，但人生至少吃一次 */
+const ODD = [
+  { brand:'Darrell Lea', name:'Batch 37 甘草糖', sub:'Fresh Liquorice Super Soft', c:'#8a7356',
+    tags:[{t:'勇者挑戰',hot:true}],
+    images:[{id:'IMG_0544',label:'260g 袋裝'}],
+    desc:'我這一生沒吃過這麼不合胃口的東西，永生難忘' },
+  { brand:'Vegemite', name:'抹醬', sub:'澳洲國民抹醬', c:'#d62828',
+    tags:[{t:'勇者挑戰',hot:true}],
+    images:[{id:'vegemite',label:'440g 罐裝'}],
+    desc:'同上......' },
 ];
 
 /* 熱門伴手禮：待補，格式同上；補上資料後空白卡片會自動消失 */
@@ -428,7 +447,9 @@ const GIFT_SVG = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" str
 
 const gs = $('#g-snacks');
 SNACKS.forEach(s => gs.appendChild(card(s)));
-$('#n-snacks').textContent = SNACKS.length;
+const go = $('#g-odd');
+ODD.forEach(s => go.appendChild(card(s)));
+$('#n-snacks').textContent = SNACKS.length + ODD.length;
 
 const gg = $('#g-gifts');
 if (GIFTS.length) GIFTS.forEach(g => gg.appendChild(card(g)));
