@@ -388,7 +388,12 @@ html body .tag:not(.hot){color:color-mix(in srgb,var(--c) 80%,#102331)!important
       <div class="chain"><img class="sign big" src="images/sign-chemist.webp" alt="Chemist Warehouse 招牌"><span><b>必知</b>　是澳洲規模最大的連鎖折扣藥妝與保健通路（小黃屋），價格便宜、市區分店很多，保健品、木瓜霜、保養品都可以在這裡一次買齊～但裡面真的好擠很多觀光客(๑*д*๑)!! 商品又很眼花撩亂～建議做好功課再去！</span></div>
     </div>
     <div class="grid" id="g-chemist"></div>
-    <div class="parade" data-d="pill cross pill" aria-hidden="true"></div>  </section>
+    <div class="lede odd">
+      <h2>亂七八糟系列<i class="hdood" data-d="honey" aria-hidden="true"></i></h2>
+    </div>
+    <div class="grid" id="g-misc"></div>
+    <div class="parade" data-d="pill honey walk" aria-hidden="true"></div>
+  </section>
 </main>
 
 
@@ -509,6 +514,18 @@ const CHEMIST = [
     note:{text:'小補充：單顆劑量通常比台灣低～'} },
 ];
 
+const MISC = [
+  { brand:'Manuka Honey', d:'honey', name:'麥盧卡蜂蜜', sub:'UMF / MGO 數字越高越濃（也越貴）', c:'#e0a10b', t:'#2a1d00',
+    tags:[{t:'很有價值'},{t:'喉嚨救星'}],
+    images:[{id:'manuka-honey',label:'UMF 5+ / MGO 83+'}],
+    desc:['紐澳特有的麥盧卡樹花蜜，罐子上會標 UMF 或 MGO 等級，數字越高活性越強、價格也越高。',
+          '之前得澳洲流感，喉嚨跟肺真的被咳到很不好～誠摯感謝有他♡ 蜂蜜跟台灣的比起來完全是兩種不同品種，個人覺得不算好吃但很有價值'] },
+  { brand:'小 tips', d:'walk', name:'過馬路要按按鈕', c:'#1f6fd6',
+    tags:[{t:'生活小知識'}],
+    images:[{id:'crossing-keychains',label:'行人按鈕造型吊飾',full:true},{id:'crossing-plush',label:'行人按鈕娃娃'}],
+    desc:'過馬路、上下車都要按按鈕～～不然會等到天荒地老！最近還很流行這個按鈕的可愛娃娃＆吊飾～' },
+];
+
 const $ = (s, el=document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -545,6 +562,8 @@ const fill = (el, item, im) => {
 };
 
 const DOODLE = {
+  honey: `<svg viewBox="0 0 64 64"><rect x="14" y="8" width="36" height="9" rx="3" fill="#102331"/><path d="M16 17h32v32a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z" fill="#ffc93c" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M16 26q8 6 16 0t16 0" fill="none" stroke="#e08a00" stroke-width="3"/><path d="M24 34v10" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M54 30v6M51 33h6" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/></svg>`,
+  walk: `<svg viewBox="0 0 64 64"><rect x="14" y="4" width="36" height="56" rx="18" fill="#102331"/><circle cx="32" cy="22" r="12" fill="#1f6fd6"/><path d="M32 30V15M26 20l6-6 6 6" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="46" r="7" fill="#d9dde2"/><path d="M56 8v6M53 11h6" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/></svg>`,
   bottle: `<svg viewBox="0 0 64 64"><path d="M26 6h12v8c0 3 8 6 8 14v26a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V28c0-8 8-11 8-14z" fill="#ff5d73" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><rect x="24" y="2" width="16" height="7" rx="2" fill="#102331"/><rect x="18" y="32" width="28" height="14" fill="#fff" stroke="#102331" stroke-width="3"/><circle cx="32" cy="39" r="3.5" fill="#2bb673"/><path d="M50 10v6M47 13h6" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/></svg>`,
   choc: `<svg viewBox="0 0 64 64"><path d="M14 10h30l6 6v8a5 5 0 0 0 0 10v20H14z" fill="#7b4a2a" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M14 23h36M14 37h36M14 51h36M32 10v44" stroke="#5a3218" stroke-width="2.5"/><path d="M18 14l4 4" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>`,
   cookie: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#e8a85b" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><g fill="#5a3218"><circle cx="24" cy="24" r="3.5"/><circle cx="38" cy="22" r="3"/><circle cx="40" cy="38" r="3.5"/><circle cx="26" cy="40" r="3"/><circle cx="33" cy="31" r="2.5"/></g><path d="M54 6v6M51 9h6" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/></svg>`,
@@ -629,7 +648,9 @@ $('#n-food').textContent = FOOD.length;
 
 const gc = $('#g-chemist');
 CHEMIST.forEach(c => gc.appendChild(card(c)));
-$('#n-chemist').textContent = CHEMIST.length;
+const gm = $('#g-misc');
+MISC.forEach(c => gm.appendChild(card(c)));
+$('#n-chemist').textContent = CHEMIST.length + MISC.length;
 
 /* tabs, routed on #snacks / #food / #chemist */
 const HASH = ['#snacks', '#food', '#chemist'];
