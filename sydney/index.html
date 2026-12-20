@@ -499,6 +499,11 @@ const FOOD = [
     tags:[{t:'雪梨必吃',hot:true},{t:'清爽'}],
     images:[{id:'food-watermelon-cake',label:'草莓、西瓜、玫瑰花瓣、開心果',full:true,pos:'center 78%'}],
     desc:'雪梨有常被列為必吃的西瓜蛋糕，可以參考～蠻清爽的' },
+  { brand:'Lune Croissanterie', d:'croissant', name:'可頌', sub:'全球第一的可頌', c:'#b8742a',
+    tags:[{t:'排隊名店'},{t:'早點去'}],
+    images:[{id:'food-lune',label:'經典可頌 & 巧克力可頌',full:true,pos:'center 70%'}],
+    desc:['從墨爾本紅起來的可頌專賣店，創辦人原本是 F1 賽車的空氣動力工程師，被《紐約時報》形容「可能是全世界最好的可頌」，雪梨市區也有分店。',
+          '外層超酥脆、裡面一層一層的，經典原味就很好吃！很熱門常常要排隊，晚一點去可能就賣完了～'] },
 ];
 
 /* Chemist 藥妝店（伴手禮） */
@@ -562,6 +567,7 @@ const fill = (el, item, im) => {
 };
 
 const DOODLE = {
+  croissant: `<svg viewBox="0 0 64 64"><path d="M8 40c2-14 12-24 24-24s22 10 24 24c-4 4-9 4-12 1-3 5-9 7-12 7s-9-2-12-7c-3 3-8 3-12-1z" fill="#e8a04a" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M22 22l4 20M32 17v28M42 22l-4 20" fill="none" stroke="#b8742a" stroke-width="3" stroke-linecap="round"/><path d="M52 8v6M49 11h6" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/></svg>`,
   honey: `<svg viewBox="0 0 64 64"><rect x="14" y="8" width="36" height="9" rx="3" fill="#102331"/><path d="M16 17h32v32a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z" fill="#ffc93c" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M16 26q8 6 16 0t16 0" fill="none" stroke="#e08a00" stroke-width="3"/><path d="M24 34v10" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M54 30v6M51 33h6" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/></svg>`,
   walk: `<svg viewBox="0 0 64 64"><rect x="14" y="4" width="36" height="56" rx="18" fill="#102331"/><circle cx="32" cy="22" r="12" fill="#1f6fd6"/><path d="M32 30V15M26 20l6-6 6 6" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="46" r="7" fill="#d9dde2"/><path d="M56 8v6M53 11h6" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/></svg>`,
   bottle: `<svg viewBox="0 0 64 64"><path d="M26 6h12v8c0 3 8 6 8 14v26a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V28c0-8 8-11 8-14z" fill="#ff5d73" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><rect x="24" y="2" width="16" height="7" rx="2" fill="#102331"/><rect x="18" y="32" width="28" height="14" fill="#fff" stroke="#102331" stroke-width="3"/><circle cx="32" cy="39" r="3.5" fill="#2bb673"/><path d="M50 10v6M47 13h6" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/></svg>`,
