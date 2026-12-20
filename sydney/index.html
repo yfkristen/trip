@@ -268,11 +268,11 @@ html body .tag:not(.hot){color:color-mix(in srgb,var(--c) 80%,#102331)!important
 .sign.big{height:auto;width:min(200px,30%);aspect-ratio:4/3;object-fit:cover;flex:none}
 .shops .chain:has(.sign.big){flex-wrap:nowrap;align-items:center;gap:18px}
 @media(max-width:700px){.shops .chain:has(.sign.big){gap:12px}.sign.big{width:30%}}
-html body .intro{padding-top:clamp(14px,2.6vw,30px)}
+html body .intro{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 18px;padding-top:clamp(14px,2.6vw,30px)}
 html body .intro h1::after{margin-top:2px}
-html body .intro p{margin-top:4px}
-html body .scene{margin-top:clamp(10px,2vw,22px)}
-@media(min-width:701px){html body .scene{height:min(29.2vw,380px);margin-top:min(-2.5vw,-10px)}}
+html body .intro p{margin:0 0 14px}
+html body .scene{height:min(29.17vw,460px);margin-top:clamp(4px,1vw,12px)}
+@media(max-width:600px){html body .intro p{margin-bottom:0}html body .scene{margin-top:-22px}}
 </style>
 </head>
 <body>
@@ -546,10 +546,10 @@ const MISC = [
     tags:[{t:'生活小知識'}],
     images:[{id:'crossing-keychains',label:'行人按鈕造型吊飾',full:true},{id:'crossing-plush',label:'行人按鈕娃娃'}],
     desc:'過馬路、上下車都要按按鈕～～不然會等到天荒地老！最近還很流行這個按鈕的可愛娃娃＆吊飾～' },
-  { feat:true, brand:'澳洲咖啡', d:'coffee', name:'點餐小抄', sub:'Flat White・Long Black・Piccolo・Magic', c:'#8a5a33',
+  { brand:'澳洲咖啡', d:'coffee', name:'點餐小抄', sub:'Flat White・Long Black・Piccolo・Magic', c:'#8a5a33',
     tags:[{t:'都去澳洲了！'}],
-    images:[{id:'coffee-sydney',label:'Sydney Cafe'},{id:'coffee-guide',label:'澳洲常見咖啡'}],
-    desc:['我其實很不懂咖啡～但就僅知道的資訊分享XDD（都去澳洲了總是要喝些特別的吧！！）',
+    images:[{id:'coffee-melbourne',label:'墨爾本的當然是最棒！但雪梨也不差'},{id:'coffee-sydney',label:'Sydney Cafe'},{id:'coffee-guide',label:'澳洲常見咖啡'}],
+    desc:['我其實很不懂咖啡～但就僅知道的資訊分享XDD（都去澳洲了總是要喝些特別的吧！！）墨爾本的當然是最棒！但雪梨也不差',
           '☕ Flat White｜澳洲國民咖啡！跟拿鐵比就是牛奶變少、咖啡味更明顯',
           '☕ Long Black｜跟美式（Americano）很像，但水比較少、咖啡味更濃，上面還會留著一層咖啡油脂',
           '☕ Piccolo｜迷你版拿鐵，小小一杯、咖啡味很濃',
