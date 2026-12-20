@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f3ee">
+<title>雪梨攻略｜私心零食與伴手禮</title>
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --surface: #ffffff;
+    --ink: #1f2a33;
+    --ink-soft: #5b6873;
+    --ink-faint: #94a0a9;
+    --line: #e7e1d8;
+    --harbour: #1d5c7a;      /* 港灣藍 */
+    --harbour-soft: #e4eef3;
+    --sand: #c98b4b;         /* 沙灘金 */
+    --note-bg: #fff6e6;
+    --note-ink: #8a5a1f;
+    --warn-bg: #fdeeee;
+    --warn-ink: #9b3b3b;
+    --radius: 18px;
+    --shadow: 0 1px 2px rgba(31,42,51,.04), 0 6px 24px rgba(31,42,51,.06);
+    --shadow-hover: 0 2px 4px rgba(31,42,51,.06), 0 14px 36px rgba(31,42,51,.10);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; }
+
+  /* ---------- Header ---------- */
+  .hero {
+    padding: calc(48px + env(safe-area-inset-top)) 20px 28px;
+    text-align: center;
+  }
+  .hero .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--harbour);
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(30px, 6vw, 46px);
+    font-weight: 700;
+    letter-spacing: .06em;
+  }
+  .hero p {
+    margin: 10px auto 0;
+    max-width: 520px;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+
+  /* ---------- Tabs ---------- */
+  .tabbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    padding: 12px 16px;
+    background: rgba(246,243,238,.86);
+    backdrop-filter: saturate(160%) blur(12px);
+    -webkit-backdrop-filter: saturate(160%) blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s;
+  }
+  .tabbar.stuck { border-bottom-color: var(--line); }
+  .tabs {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 420px;
+    padding: 4px;
+    background: #ebe5dc;
+    border-radius: 999px;
+  }
+  .tabs .pill {
+    position: absolute;
+    top: 4px; bottom: 4px; left: 4px;
+    width: calc(50% - 4px);
+    background: var(--surface);
+    border-radius: 999px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    transition: transform .32s cubic-bezier(.4,.1,.2,1);
+  }
+  .tabs[data-active="1"] .pill { transform: translateX(100%); }
+  .tab {
+    position: relative;
+    z-index: 1;
+    border: 0;
+    background: none;
+    padding: 10px 8px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: color .2s;
+    white-space: nowrap;
+  }
+  .tab[aria-selected="true"] { color: var(--ink); }
+  .tab:focus-visible { outline: 2px solid var(--harbour); outline-offset: 2px; }
+
+  /* ---------- Panels ---------- */
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 64px; }
+  .panel[hidden] { display: none; }
+  .panel { animation: fade .35s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .panel-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 8px 4px 18px;
+  }
+  .panel-head h2 { margin: 0; font-size: 20px; letter-spacing: .04em; }
+  .panel-head span { font-size: 13px; color: var(--ink-faint); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 22px;
+  }
+
+  /* ---------- Card ---------- */
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  @media (hover: hover) {
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  }
+
+  .media { position: relative; background: #f1ede6; }
+  .media .frame {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+  .media .frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: opacity .25s;
+  }
+  .badge {
+    position: absolute;
+    top: 12px; left: 12px;
+    z-index: 2;
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--ink);
+    background: rgba(255,255,255,.9);
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+  .caption {
+    position: absolute;
+    left: 12px; right: 12px; bottom: 12px;
+    z-index: 2;
+    display: flex;
+    pointer-events: none;
+  }
+  .caption span {
+    max-width: 100%;
+    padding: 3px 10px;
+    font-size: 12px;
+    color: #fff;
+    background: rgba(20,28,34,.62);
+    border-radius: 8px;
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* placeholder when photo not yet uploaded */
+  .ph {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--ink-faint);
+    background:
+      repeating-linear-gradient(135deg, transparent 0 14px, rgba(0,0,0,.025) 14px 28px),
+      linear-gradient(160deg, #f4efe7, #ebe4d9);
+    text-align: center;
+    padding: 16px;
+  }
+  .ph svg { width: 34px; height: 34px; opacity: .55; }
+  .ph b { font-size: 13px; letter-spacing: .06em; color: var(--ink-soft); }
+  .ph small { font-size: 12px; }
+
+  .thumbs {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .thumbs::-webkit-scrollbar { display: none; }
+  .thumb {
+    position: relative;
+    flex: 0 0 56px;
+    height: 56px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #efe9e0;
+    cursor: pointer;
+    transition: border-color .2s, opacity .2s;
+    opacity: .65;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .thumb .ph { padding: 2px; gap: 0; }
+  .thumb .ph svg { display: none; }
+  .thumb .ph b { font-size: 9px; letter-spacing: 0; }
+  .thumb .ph small { display: none; }
+  .thumb[aria-current="true"] { border-color: var(--harbour); opacity: 1; }
+  .thumb:focus-visible { outline: 2px solid var(--harbour); outline-offset: 1px; }
+
+  .body { display: flex; flex-direction: column; gap: 10px; padding: 16px 20px 22px; flex: 1; }
+  .brand {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--harbour);
+  }
+  .name { margin: -4px 0 0; font-size: 18px; line-height: 1.45; letter-spacing: .02em; }
+  .name small { display: block; font-size: 13px; font-weight: 500; color: var(--ink-soft); margin-top: 2px; }
+  .desc { margin: 0; font-size: 15px; color: #3b4852; }
+  .note {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    padding: 10px 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    border-radius: 12px;
+    background: var(--note-bg);
+    color: var(--note-ink);
+  }
+  .note::before { content: "✎"; flex: none; }
+  .note.warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .note.warn::before { content: "!"; font-weight: 800; width: 1em; text-align: center; }
+
+  /* skeleton cards (伴手禮 待補) */
+  .card.skeleton .frame { cursor: default; }
+  .sk-line { height: 12px; border-radius: 6px; background: #efe9e0; }
+  .sk-line.w40 { width: 40%; } .sk-line.w70 { width: 70%; } .sk-line.w90 { width: 90%; } .sk-line.w60 { width: 60%; }
+  .sk-line.h18 { height: 18px; }
+  .coming {
+    margin: 0 4px 18px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    background: var(--harbour-soft);
+    border-radius: 14px;
+  }
+
+  .more {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-faint);
+    letter-spacing: .08em;
+  }
+
+  footer {
+    padding: 24px 16px calc(32px + env(safe-area-inset-bottom));
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px;
+    background: rgba(14,20,24,.9);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s, visibility .25s;
+  }
+  .lightbox.open { opacity: 1; visibility: visible; }
+  .lightbox img {
+    max-width: min(92vw, 960px);
+    max-height: 78vh;
+    border-radius: 12px;
+    object-fit: contain;
+  }
+  .lightbox p { margin: 0; color: #e8edf0; font-size: 14px; text-align: center; }
+  .lb-btn {
+    position: absolute;
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+  }
+  .lb-btn:hover { background: rgba(255,255,255,.22); }
+  .lb-close { top: calc(16px + env(safe-area-inset-top)); right: 16px; }
+  .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+  .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+  @media (max-width: 600px) {
+    .hero { padding-top: calc(36px + env(safe-area-inset-top)); padding-bottom: 20px; }
+    .grid { grid-template-columns: 1fr; gap: 18px; }
+    .body { padding: 14px 16px 18px; }
+    .lb-prev, .lb-next { top: auto; bottom: calc(20px + env(safe-area-inset-bottom)); transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="eyebrow">Sydney Guide</span>
+  <h1>雪梨攻略</h1>
+  <p>超市零食私心清單 &amp; 伴手禮整理，逛 Coles、Woolworths 時打開就對了。</p>
+</header>
+
+<nav class="tabbar" id="tabbar">
+  <div class="tabs" role="tablist" data-active="0" id="tabs">
+    <span class="pill" aria-hidden="true"></span>
+    <button class="tab" role="tab" id="tab-snacks" aria-controls="panel-snacks" aria-selected="true">私心推薦零食</button>
+    <button class="tab" role="tab" id="tab-gifts" aria-controls="panel-gifts" aria-selected="false" tabindex="-1">熱門伴手禮</button>
+  </div>
+</nav>
+
+<main>
+  <section class="panel" id="panel-snacks" role="tabpanel" aria-labelledby="tab-snacks">
+    <div class="panel-head">
+      <h2>私心推薦零食</h2>
+      <span id="snack-count"></span>
+    </div>
+    <div class="grid" id="snack-grid"></div>
+    <p class="more">— 後續零食組別持續新增中 —</p>
+  </section>
+
+  <section class="panel" id="panel-gifts" role="tabpanel" aria-labelledby="tab-gifts" hidden>
+    <div class="panel-head">
+      <h2>熱門伴手禮</h2>
+      <span id="gift-count"></span>
+    </div>
+    <p class="coming">伴手禮清單整理中，敬請期待 🎁</p>
+    <div class="grid" id="gift-grid"></div>
+  </section>
+</main>
+
+<footer>雪梨攻略 · 個人整理，口味與入境規定請以當下為準</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="圖片檢視">
+  <button class="lb-btn lb-close" id="lb-close" aria-label="關閉">✕</button>
+  <button class="lb-btn lb-prev" id="lb-prev" aria-label="上一張">‹</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+  <button class="lb-btn lb-next" id="lb-next" aria-label="下一張">›</button>
+</div>
+
+<script>
+/* =========================================================
+   圖片放置方式：
+   把照片放進 sydney/images/ 資料夾，檔名用編號即可，
+   例如 images/IMG_0535.jpg（也支援 .jpeg / .png / .webp，大小寫皆可）。
+   找不到照片時會自動顯示預留位。
+   ========================================================= */
+const IMG_DIR = 'images/';
+const IMG_EXTS = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'];
+
+/* =========================================================
+   私心推薦零食 —— 新增組別只要在陣列最後加一筆
+   note.type: 'note'（一般註記）或 'warn'（提醒）
+   ========================================================= */
+const SNACKS = [
+  {
+    brand: 'Darrell Lea',
+    name: '巧克力磚系列',
+    images: [
+      { id: 'IMG_0535', label: '系列圖' },
+      { id: 'IMG_0536', label: 'Cookies & Cream White Chocolate' },
+      { id: 'IMG_0543', label: 'Bullets Raspberry White Chocolate' },
+    ],
+    desc: '很喜歡的系列，最喜歡的是這兩個～但口味有時會換，可依個人喜好。',
+    note: { text: '很甜但很快樂', type: 'note' },
+  },
+  {
+    brand: "Arnott's",
+    name: '餅乾',
+    sub: 'Monte Carlo / Assorted Creams',
+    images: [
+      { id: 'IMG_0547', label: 'Monte Carlo' },
+      { id: 'IMG_0546', label: 'Assorted Creams 綜合包裝' },
+    ],
+    desc: '澳洲點心品牌，但草莓口味的這個很好吃！或也有綜合包裝。',
+  },
+  {
+    brand: 'Uncle Tobys',
+    name: 'LeSnak 沾醬餅乾系列',
+    images: [
+      { id: 'IMG_0548', label: 'Tasty Cheese、Cheesy Vegemite、Cheddar Cheese、French Onion' },
+    ],
+    desc: '這個有好多口味～是沾醬餅乾，但最喜歡起司的！',
+    note: { text: '之前我有帶好多回台灣，但剛剛發現現在好像不能帶～可是很好吃可以在當地買來試試！', type: 'warn' },
+  },
+  {
+    brand: "Arnott's",
+    name: 'Shapes 烘烤餅乾系列',
+    images: [
+      { id: 'IMG_0549', label: '15 入綜合小包裝：Pizza、Barbecue、Mini Chicken Crimpy' },
+      { id: 'IMG_0550', label: '多口味盒裝：Nacho Cheese、Chicken Parmi、Barbecue、Ultimate Cheese、Wicked Sweet Chilli、Epic Garlic Bread、Vegemite & Cheese' },
+    ],
+    desc: '這應該算很有名的烘烤餅乾～我一般般，但好像又是必試？烤雞比較經典！或都想吃的話有賣小包小包的～或想當伴手禮也是個選項！',
+  },
+  {
+    brand: 'Sunbites',
+    name: 'Grain Waves',
+    sub: 'Sour Cream & Chives 酸奶洋蔥口味',
+    images: [
+      { id: 'IMG_0551', label: '170g 大包裝' },
+      { id: 'IMG_0552', label: '8 小包盒裝' },
+    ],
+    desc: '這個就不多說了！必吃！其他口味都還好～另外他也有小包裝的～我回台灣買了好多盒',
+  },
+  {
+    brand: 'Cadbury',
+    name: 'Dairy Milk Caramello Koala',
+    sub: '無尾熊焦糖牛奶巧克力',
+    images: [
+      { id: 'IMG_0538', label: '35g 單包裝' },
+    ],
+    desc: '也是伴手禮系列～他也有袋鼠的，是巧克力裡面包焦糖的樣子！挺好吃的，但我覺得無尾熊已經很甜了，袋鼠又更甜了ಠ_ಠ',
+  },
+  {
+    brand: 'The Natural Confectionery Co.',
+    name: 'Fruit Salad Soft Jellies',
+    sub: '綜合水果軟糖',
+    images: [
+      { id: 'IMG_0541', label: '220g 單包裝' },
+    ],
+    desc: '是算健康的軟糖～可以試試，因為我喜歡軟糖所以推推，但如果本身還好可跳過！（有這種酸粉的也有一般的～要小包裝的也有！）',
+  },
+  {
+    brand: 'Coles',
+    name: 'Lamington Fingers',
+    sub: '拉明頓蛋糕',
+    images: [
+      { id: 'IMG_0553', label: '18 入／350g 盒裝' },
+    ],
+    desc: '椰子絲蛋糕～是澳洲經典甜點，但椰子味很重，喜歡不喜歡很看個人（我喜歡）',
+  },
+  {
+    brand: 'Pods',
+    name: 'Mars',
+    sub: '焦糖夾心巧克力餅乾',
+    images: [
+      { id: 'IMG_0554', label: '160g 袋裝' },
+    ],
+    desc: '也是包餡巧克力，其實這類零食都好像～但就是會不知不覺一直吃⋯（也是電影院常見零食）',
+  },
+];
+
+/* =========================================================
+   熱門伴手禮 —— 待補資料，格式與上方相同。
+   補上後即會取代空白卡片。
+   ========================================================= */
+const GIFTS = [];
+const GIFT_PLACEHOLDERS = 6;
+
+/* ---------- helpers ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+
+const CAMERA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+
+function placeholderHTML(img) {
+  return `<div class="ph">${CAMERA}<b>${esc(img.id)}</b><small>${esc(img.label || '')}</small></div>`;
+}
+
+/* 依序嘗試副檔名；全部失敗則保留預留位。結果快取供縮圖與燈箱共用 */
+const resolved = {};
+function loadInto(container, img) {
+  container.innerHTML = placeholderHTML(img);
+  const done = src => {
+    if (!src) return;
+    const el = new Image();
+    el.src = src;
+    el.alt = img.label || img.id;
+    el.loading = 'lazy';
+    container.prepend(el);
+    const ph = $('.ph', container);
+    if (ph) ph.remove();
+  };
+  if (img.id in resolved) {
+    if (resolved[img.id] instanceof Promise) resolved[img.id].then(done);
+    else done(resolved[img.id]);
+    return;
+  }
+  resolved[img.id] = new Promise(res => {
+    let i = 0;
+    const tryNext = () => {
+      if (i >= IMG_EXTS.length) return res(null);
+      const src = `${IMG_DIR}${img.id}.${IMG_EXTS[i++]}`;
+      const probe = new Image();
+      probe.onload = () => res(src);
+      probe.onerror = tryNext;
+      probe.src = src;
+    };
+    tryNext();
+  }).then(src => (resolved[img.id] = src));
+  resolved[img.id].then(done);
+}
+
+/* ---------- render cards ---------- */
+function renderCard(item, index) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  const multi = item.images.length > 1;
+  card.innerHTML = `
+    <div class="media">
+      <span class="badge">${pad(index + 1)}</span>
+      <div class="frame" role="button" tabindex="0" aria-label="放大圖片"></div>
+      <div class="caption"><span></span></div>
+    </div>
+    ${multi ? `<div class="thumbs" role="tablist" aria-label="切換圖片">${item.images.map((im, i) =>
+      `<button class="thumb" data-i="${i}" aria-label="${esc(im.label)}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}
+    <div class="body">
+      <div class="brand">${esc(item.brand)}</div>
+      <h3 class="name">${esc(item.name)}${item.sub ? `<small>${esc(item.sub)}</small>` : ''}</h3>
+      <p class="desc">${esc(item.desc)}</p>
+      ${item.note ? `<div class="note ${item.note.type === 'warn' ? 'warn' : ''}">${esc(item.note.text)}</div>` : ''}
+    </div>`;
+
+  const frame = $('.frame', card);
+  const cap = $('.caption span', card);
+  let current = 0;
+  const show = i => {
+    current = i;
+    const im = item.images[i];
+    loadInto(frame, im);
+    cap.textContent = im.label;
+    cap.parentElement.style.display = im.label ? '' : 'none';
+    card.querySelectorAll('.thumb').forEach((t, k) => t.setAttribute('aria-current', k === i));
+  };
+  show(0);
+
+  card.querySelectorAll('.thumb').forEach((t, k) => {
+    loadInto(t, item.images[k]);
+    t.addEventListener('click', () => show(k));
+  });
+
+  const open = () => Lightbox.open(item, current);
+  frame.addEventListener('click', open);
+  frame.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+
+  /* 手機左右滑動切換 */
+  if (multi) {
+    let x0 = null;
+    frame.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    frame.addEventListener('touchend', e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 40) show((current + (dx < 0 ? 1 : -1) + item.images.length) % item.images.length);
+    });
+  }
+  return card;
+}
+
+function renderSkeleton(index) {
+  const card = document.createElement('article');
+  card.className = 'card skeleton';
+  card.innerHTML = `
+    <div class="media">
+      <span class="badge">${pad(index + 1)}</span>
+      <div class="frame"><div class="ph">${CAMERA}<b>待補照片</b></div></div>
+    </div>
+    <div class="body">
+      <div class="sk-line w40"></div>
+      <div class="sk-line h18 w70"></div>
+      <div class="sk-line w90"></div>
+      <div class="sk-line w60"></div>
+    </div>`;
+  return card;
+}
+
+const snackGrid = $('#snack-grid');
+SNACKS.forEach((s, i) => snackGrid.appendChild(renderCard(s, i)));
+$('#snack-count').textContent = `共 ${SNACKS.length} 組`;
+
+const giftGrid = $('#gift-grid');
+if (GIFTS.length) {
+  $('.coming').remove();
+  GIFTS.forEach((g, i) => giftGrid.appendChild(renderCard(g, i)));
+  $('#gift-count').textContent = `共 ${GIFTS.length} 項`;
+} else {
+  for (let i = 0; i < GIFT_PLACEHOLDERS; i++) giftGrid.appendChild(renderSkeleton(i));
+  $('#gift-count').textContent = '整理中';
+}
+
+/* ---------- tabs ---------- */
+const tabsEl = $('#tabs');
+const tabs = [...tabsEl.querySelectorAll('.tab')];
+const panels = [$('#panel-snacks'), $('#panel-gifts')];
+const HASHES = ['#snacks', '#gifts'];
+
+function selectTab(i, { focus = false, push = true } = {}) {
+  tabs.forEach((t, k) => {
+    t.setAttribute('aria-selected', k === i);
+    t.tabIndex = k === i ? 0 : -1;
+    panels[k].hidden = k !== i;
+  });
+  tabsEl.dataset.active = i;
+  if (focus) tabs[i].focus();
+  if (push) history.replaceState(null, '', HASHES[i]);
+  const bar = $('#tabbar');
+  if (window.scrollY > bar.offsetTop) window.scrollTo({ top: bar.offsetTop, behavior: 'smooth' });
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => selectTab(i));
+  t.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      selectTab((i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length, { focus: true });
+    }
+  });
+});
+selectTab(Math.max(0, HASHES.indexOf(location.hash)), { push: false });
+
+/* sticky 陰影線 */
+const bar = $('#tabbar');
+const onScroll = () => bar.classList.toggle('stuck', window.scrollY > bar.offsetTop - 1 && window.scrollY > 0);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* ---------- lightbox ---------- */
+const Lightbox = (() => {
+  const box = $('#lightbox'), img = $('#lb-img'), cap = $('#lb-cap');
+  const prev = $('#lb-prev'), next = $('#lb-next');
+  let item = null, i = 0, lastFocus = null;
+
+  async function show() {
+    const im = item.images[i];
+    if (!(im.id in resolved)) loadInto(document.createElement('div'), im);
+    const src = await resolved[im.id];
+    img.style.display = src ? '' : 'none';
+    if (src) { img.src = src; img.alt = im.label || im.id; }
+    const multi = item.images.length > 1;
+    cap.textContent = `${item.brand} ${item.name}${im.label ? '｜' + im.label : ''}${src ? '' : '（照片待補：' + im.id + '）'}${multi ? `　${i + 1} / ${item.images.length}` : ''}`;
+    prev.style.display = next.style.display = multi ? '' : 'none';
+  }
+  function open(it, idx) {
+    item = it; i = idx; lastFocus = document.activeElement;
+    show();
+    box.classList.add('open');
+    box.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    $('#lb-close').focus();
+  }
+  function close() {
+    box.classList.remove('open');
+    box.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  const step = d => { i = (i + d + item.images.length) % item.images.length; show(); };
+
+  $('#lb-close').addEventListener('click', close);
+  prev.addEventListener('click', e => { e.stopPropagation(); step(-1); });
+  next.addEventListener('click', e => { e.stopPropagation(); step(1); });
+  box.addEventListener('click', e => { if (e.target === box) close(); });
+  document.addEventListener('keydown', e => {
+    if (!box.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft' && item.images.length > 1) step(-1);
+    if (e.key === 'ArrowRight' && item.images.length > 1) step(1);
+  });
+  let x0 = null;
+  box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', e => {
+    if (x0 === null || item.images.length < 2) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+  });
+  return { open };
+})();
+</script>
+</body>
+</html>
