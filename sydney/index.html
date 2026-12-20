@@ -250,6 +250,11 @@ html body .tag:not(.hot){color:color-mix(in srgb,var(--c) 80%,#102331)!important
 @keyframes wob{50%{rotate:-4deg;translate:0 -2px}}
 @media(prefers-reduced-motion:reduce){.doodle{animation:none}}
 @media(max-width:600px){.doodle{width:38px;height:38px;top:-14px;left:-8px}}
+.hdood{display:inline-block;width:.95em;height:.95em;margin-left:.3em;vertical-align:-.08em;rotate:10deg;animation:wob 4s ease-in-out infinite}
+.hdood svg,.sdood svg{width:100%;height:100%;display:block}
+.shops{position:relative;overflow:visible!important}
+.sdood{position:absolute;z-index:2;top:-26px;left:-16px;width:38px;height:38px;rotate:-14deg;animation:wob 3s ease-in-out infinite;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.hdood,.sdood{animation:none}}
 </style>
 </head>
 <body>
@@ -332,10 +337,10 @@ html body .tag:not(.hot){color:color-mix(in srgb,var(--c) 80%,#102331)!important
 <main>
   <section class="panel" id="snacks" role="tabpanel" aria-labelledby="t-snacks">
     <div class="lede">
-      <h2>私心推薦零食</h2>
+      <h2>私心推薦零食<i class="hdood" data-d="cookie" aria-hidden="true"></i></h2>
       <p>口味偶爾會換，看到喜歡的就抓吧。點照片可以放大。</p>
     </div>
-  <div class="shops" aria-label="必知">
+  <div class="shops" aria-label="必知"><i class="sdood" data-d="bulb" aria-hidden="true"></i>
     <p><b>必知</b>　兩大超市 Coles、Woolworths 都有。大型店品項最齊；小型店多在市區或車站旁，營業時間長但零食比較少。</p>
     <div class="chain"><img class="sign" src="images/sign-coles.webp" alt="Coles 招牌"><span>大型 <b>Coles</b>・小型 <b>Coles Local</b></span></div>
     <div class="chain"><img class="sign" src="images/sign-woolworths.webp" alt="Woolworths 招牌"><span>大型 <b>Woolworths</b>・小型 <b>Woolworths Metro</b></span></div>
@@ -343,7 +348,7 @@ html body .tag:not(.hot){color:color-mix(in srgb,var(--c) 80%,#102331)!important
   </div>
     <div class="grid" id="g-snacks"></div>
     <div class="lede odd">
-      <h2>見仁見智篇</h2>
+      <h2>見仁見智篇<i class="hdood" data-d="bolt" aria-hidden="true"></i></h2>
       <p>但都很值得嘗試，人生只有一次！至少要吃一次！</p>
     </div>
     <div class="grid" id="g-odd"></div>
@@ -352,7 +357,7 @@ html body .tag:not(.hot){color:color-mix(in srgb,var(--c) 80%,#102331)!important
 
   <section class="panel" id="food" role="tabpanel" aria-labelledby="t-food" hidden>
     <div class="lede">
-      <h2>在地美食</h2>
+      <h2>在地美食<i class="hdood" data-d="melon" aria-hidden="true"></i></h2>
       <p>超市以外，一些值得專程吃的食物補充。</p>
     </div>
     <div class="grid" id="g-food"></div>
@@ -361,9 +366,9 @@ html body .tag:not(.hot){color:color-mix(in srgb,var(--c) 80%,#102331)!important
 
   <section class="panel" id="chemist" role="tabpanel" aria-labelledby="t-chemist" hidden>
     <div class="lede">
-      <h2>Chemist 藥妝店</h2>
+      <h2>Chemist 藥妝店<i class="hdood" data-d="pill" aria-hidden="true"></i></h2>
     </div>
-    <div class="shops">
+    <div class="shops"><i class="sdood" data-d="bulb" aria-hidden="true"></i>
       <div class="chain"><img class="sign" src="images/sign-chemist.webp" alt="Chemist Warehouse 招牌"><span><b>必知</b>　<b>Chemist Warehouse</b> 是澳洲規模最大的連鎖折扣藥妝與保健通路（小黃屋），價格便宜、市區分店很多，保健品、木瓜霜、保養品都可以在這裡一次買齊～但裡面真的好擠很多觀光客(๑*д*๑)!! 商品又很眼花撩亂～建議做好功課再去！</span></div>
     </div>
     <div class="grid" id="g-chemist"></div>
@@ -396,20 +401,20 @@ const SNACKS = [
     images:[{id:'darrell-rocklea',label:'Rocklea Road 系列'},{id:'IMG_0536',label:'Cookies & Cream White Chocolate'},{id:'IMG_0543',label:'Bullets Raspberry White Chocolate'}],
     desc:'很喜歡的系列，最喜歡的是這兩個～但口味有時會換，可依個人喜好。',
     note:{text:'很甜但很快樂'} },
-  { brand:'其他片裝巧克力', name:'Cadbury、M&M\'s 等', c:'#4b1f6f',
+  { d:'choc', brand:'其他片裝巧克力', name:'Cadbury、M&M\'s 等', c:'#4b1f6f',
     tags:[{t:'第二名以後'}],
     images:[{id:'cadbury-bars',label:'Cadbury Dairy Milk 系列'},{id:'mms-bars',label:'M&M\'s 巧克力片',full:true}],
     desc:'其實有好多片裝巧克力～口味不太一樣，但 Darrell 依然是最棒的～其他都是第二名以後' },
-  { brand:"Arnott's", name:'Monte Carlo / Assorted Creams', c:'#b3122e',
+  { brand:"Arnott's", d:'cookie', name:'Monte Carlo / Assorted Creams', c:'#b3122e',
     tags:[{t:'草莓口味推'}],
     images:[{id:'monte-carlo-pink',label:'Monte Carlo',full:true},{id:'arnotts-more',label:'同系列其他口味：Lemon Crisp、Shortbread Cream、Orange Slice、Custard Cream'},{id:'IMG_0546',label:'Assorted Creams 綜合包裝'}],
     desc:'澳洲點心品牌，但草莓口味的這個很好吃！或也有綜合包裝。' },
-  { brand:'Uncle Tobys', name:'LeSnak 沾醬餅乾系列', c:'#f2b705', t:'#3a2a00',
+  { brand:'Uncle Tobys', d:'cracker', name:'LeSnak 沾醬餅乾系列', c:'#f2b705', t:'#3a2a00',
     tags:[{t:'起司口味最愛'},{t:'當地吃'}],
     images:[{id:'IMG_0548',label:'Tasty Cheese、Cheesy Vegemite、Cheddar Cheese、French Onion'}],
     desc:'這個有好多口味～是沾醬餅乾，但最喜歡起司的！',
     note:{text:'之前我有帶好多回台灣，但剛剛發現現在好像不能帶～可是很好吃可以在當地買來試試！',warn:true} },
-  { brand:"Arnott's", name:'Shapes 烘烤餅乾系列', c:'#e2571e',
+  { brand:"Arnott's", d:'chips', name:'Shapes 烘烤餅乾系列', c:'#e2571e',
     tags:[{t:'經典必試'},{t:'可當伴手禮'}],
     images:[{id:'IMG_0550',label:'多口味盒裝：Nacho Cheese、Chicken Parmi、Barbecue、Ultimate Cheese、Wicked Sweet Chilli、Epic Garlic Bread、Vegemite & Cheese'},{id:'IMG_0549',label:'15 入綜合小包裝：Pizza、Barbecue、Mini Chicken Crimpy'}],
     desc:'這應該算很有名的烘烤餅乾～我一般般，但好像又是必試？烤雞、pizza 比較經典！或都想吃的話有賣小包小包的～或想當伴手禮也是個選項！' },
@@ -417,19 +422,19 @@ const SNACKS = [
     tags:[{t:'必吃',hot:true},{t:'有小包裝'}],
     images:[{id:'IMG_0551',label:'170g 大包裝'},{id:'IMG_0552',label:'8 小包盒裝'}],
     desc:'這個就不多說了！必吃！其他口味都還好～另外他也有小包裝的～我回台灣買了好多盒' },
-  { brand:'Cadbury', name:'Caramello Koala', sub:'無尾熊焦糖牛奶巧克力', c:'#4a1d6e',
+  { brand:'Cadbury', d:'koala', name:'Caramello Koala', sub:'無尾熊焦糖牛奶巧克力', c:'#4a1d6e',
     tags:[{t:'可當伴手禮'},{t:'很甜'}],
     images:[{id:'IMG_0538',label:'35g 單包裝'}],
     desc:'也是伴手禮系列～他也有袋鼠的，是巧克力裡面包焦糖的樣子！挺好吃的，但我覺得無尾熊已經很甜了，袋鼠又更甜了ಠ_ಠ' },
-  { brand:'The Natural Confectionery Co.', name:'Fruit Salad Soft Jellies', sub:'綜合水果軟糖', c:'#ff6f61',
+  { brand:'The Natural Confectionery Co.', d:'candy', name:'Fruit Salad Soft Jellies', sub:'綜合水果軟糖', c:'#ff6f61',
     tags:[{t:'軟糖控'}],
     images:[{id:'IMG_0541',label:'220g 單包裝'}],
     desc:'是算健康的軟糖～可以試試，因為我喜歡軟糖所以推推，但如果本身還好可跳過！（有這種酸粉的也有一般的～要小包裝的也有！）' },
-  { brand:'Coles', name:'Lamington Fingers', sub:'拉明頓蛋糕', c:'#5b3420',
+  { brand:'Coles', d:'cake', name:'Lamington Fingers', sub:'拉明頓蛋糕', c:'#5b3420',
     tags:[{t:'澳洲經典甜點'},{t:'椰子控'}],
     images:[{id:'IMG_0553',label:'18 入／350g 盒裝'}],
     desc:'椰子絲蛋糕～是澳洲經典甜點，但椰子味很重，喜歡不喜歡很看個人（我喜歡）' },
-  { brand:'Pods', name:'Mars', sub:'焦糖夾心巧克力餅乾', c:'#1c1c1c',
+  { d:'cookie', brand:'Pods', name:'Mars', sub:'焦糖夾心巧克力餅乾', c:'#1c1c1c',
     tags:[{t:'會一直吃'}],
     images:[{id:'IMG_0554',label:'160g 袋裝'}],
     desc:'也是包餡巧克力，其實這類零食都好像～但就是會不知不覺一直吃⋯（也是電影院常見零食）' },
@@ -437,11 +442,11 @@ const SNACKS = [
     tags:[{t:'私心置入',hot:true},{t:'會上癮'},{t:'要靠緣分'}],
     images:[{id:'mms-coconut',label:'160g 藍色袋裝'}],
     desc:'小顆的 M&M\'s 澳洲有椰子口味的，那個真的好好吃！！會上癮（可是找它要緣分～是藍色包裝）' },
-  { brand:"Arnott's", name:'Tim Tam', sub:'巧克力夾心餅乾', c:'#6b3a1e',
+  { brand:"Arnott's", d:'choc', name:'Tim Tam', sub:'巧克力夾心餅乾', c:'#6b3a1e',
     tags:[{t:'經典'}],
     images:[{id:'timtam',label:'Original、Chewy Caramel、Latte、Double Coat 等口味',full:true}],
     desc:'比起其他零食它沒有閃光點！但又好像要放一下( ᐛ )～也是 Arnott\'s 家的 XD' },
-  { brand:'Kinder', name:'健達出奇蛋', sub:'Kinder Surprise', c:'#e2231a',
+  { brand:'Kinder', d:'egg', name:'健達出奇蛋', sub:'Kinder Surprise', c:'#e2231a',
     tags:[{t:'經典回味'}],
     images:[{id:'kinder-surprise',label:'經典版（沒有剖兩半）',full:true}],
     desc:'想回味最經典的健達出奇蛋（就是有食安 issue 的那個版本，沒有剖兩半）也可以在澳洲吃吃' },
@@ -461,11 +466,11 @@ const ODD = [
 
 /* 在地美食：照片本身有背景，full:true 會滿版顯示；pos 可調整裁切位置 */
 const FOOD = [
-  { brand:'Kebab 店', name:'HSP', sub:'Halal Snack Pack', c:'#c8641e',
+  { brand:'Kebab 店', d:'fries', name:'HSP', sub:'Halal Snack Pack', c:'#c8641e',
     tags:[{t:'澳洲街頭經典'},{t:'超 heavy'}],
     images:[{id:'food-hsp',label:'薯條＋烤肉＋醬',full:true}],
     desc:'好吃的，但真的很 heavy～就是很多的薯條上面鋪肉（通常選牛＋羊）再淋醬（標準是 BBQ + garlic，但可以按自己口味選～有些人會加辣椒醬）' },
-  { feat:true, brand:'Black Star Pastry', name:'西瓜蛋糕', sub:'Strawberry Watermelon Cake', c:'#e0506a',
+  { feat:true, brand:'Black Star Pastry', d:'melon', name:'西瓜蛋糕', sub:'Strawberry Watermelon Cake', c:'#e0506a',
     tags:[{t:'雪梨必吃',hot:true},{t:'清爽'}],
     images:[{id:'food-watermelon-cake',label:'草莓、西瓜、玫瑰花瓣、開心果',full:true,pos:'center 78%'}],
     desc:'雪梨有常被列為必吃的西瓜蛋糕，可以參考～蠻清爽的' },
@@ -477,10 +482,11 @@ const CHEMIST = [
     tags:[{t:'必買',hot:true},{t:'伴手禮'}],
     images:[{id:'papaw-lucas',label:"Lucas' Papaw Ointment"},{id:'papaw-real',label:'Real Paw Paw Ointment'}],
     desc:"第一個當然是木瓜霜，雖然大家都推薦 Lucas'（有很多很像它的仿品～不要被騙啦）但它的凡士林味道太重啦，或也可以參考 Real Paw Paw，它就是木瓜味～" },
-  { brand:'Blackmores / Swisse', name:'保健品', c:'#0f6f63',
+  { brand:'Blackmores / Swisse', d:'pill', name:'保健品', c:'#0f6f63',
     tags:[{t:'好好照顧自己或家人'}],
     images:[{id:'blackmores',label:'Blackmores'},{id:'swisse',label:'Swisse'}],
-    desc:'這個有好多功課可以做，保健品最大牌是 Blackmores、Swisse，跟台灣價差很大～' },
+    desc:'這個有好多功課可以做ಠಿ_ಠ，保健品最大品牌是 Blackmores、Swisse，跟台灣價差很大～真的是應有盡有',
+    note:{text:'小補充：單顆劑量通常比台灣低～'} },
 ];
 
 const $ = (s, el=document) => el.querySelector(s);
@@ -519,12 +525,25 @@ const fill = (el, item, im) => {
 };
 
 const DOODLE = {
+  choc: `<svg viewBox="0 0 64 64"><path d="M14 10h30l6 6v8a5 5 0 0 0 0 10v20H14z" fill="#7b4a2a" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M14 23h36M14 37h36M14 51h36M32 10v44" stroke="#5a3218" stroke-width="2.5"/><path d="M18 14l4 4" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>`,
+  cookie: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#e8a85b" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><g fill="#5a3218"><circle cx="24" cy="24" r="3.5"/><circle cx="38" cy="22" r="3"/><circle cx="40" cy="38" r="3.5"/><circle cx="26" cy="40" r="3"/><circle cx="33" cy="31" r="2.5"/></g><path d="M54 6v6M51 9h6" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/></svg>`,
+  cracker: `<svg viewBox="0 0 64 64"><rect x="10" y="10" width="44" height="44" rx="6" fill="#f4c45a" stroke="#102331" stroke-width="3" stroke-linejoin="round" transform="rotate(-8 32 32)"/><g fill="#c98a1e"><circle cx="22" cy="22" r="2.4"/><circle cx="32" cy="21" r="2.4"/><circle cx="42" cy="20" r="2.4"/><circle cx="23" cy="32" r="2.4"/><circle cx="33" cy="31" r="2.4"/><circle cx="43" cy="30" r="2.4"/><circle cx="24" cy="42" r="2.4"/><circle cx="34" cy="41" r="2.4"/><circle cx="44" cy="40" r="2.4"/></g></svg>`,
+  chips: `<svg viewBox="0 0 64 64"><path d="M14 8h36l-3 6 3 4v28l-3 4 3 6H14l3-6-3-4V18l3-4z" fill="#e2571e" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="32" r="9" fill="#ffd24a" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M28 31l3 3 5-6" fill="none" stroke="#102331" stroke-width="3" stroke-linecap="round"/></svg>`,
+  koala: `<svg viewBox="0 0 64 64"><circle cx="14" cy="22" r="10" fill="#9aa3ad" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="22" r="10" fill="#9aa3ad" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="22" r="5" fill="#f3c6cf"/><circle cx="50" cy="22" r="5" fill="#f3c6cf"/><circle cx="32" cy="36" r="20" fill="#b7bfc8" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><ellipse cx="32" cy="40" rx="6" ry="8" fill="#102331"/><circle cx="24" cy="32" r="2.6" fill="#102331"/><circle cx="40" cy="32" r="2.6" fill="#102331"/><circle cx="20" cy="40" r="3" fill="#ff9fb0" opacity=".7"/><circle cx="44" cy="40" r="3" fill="#ff9fb0" opacity=".7"/></svg>`,
+  candy: `<svg viewBox="0 0 64 64"><path d="M18 32L6 22v20zM46 32l12-10v20z" fill="#ffc93c" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="32" r="15" fill="#ff6f61" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M24 26q8-6 16 0M24 38q8 6 16 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg>`,
+  cake: `<svg viewBox="0 0 64 64"><path d="M10 26l22-12 22 12v24H10z" fill="#7b4a2a" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M10 26l22-12 22 12-22 10z" fill="#fff6e8" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M32 36v14" stroke="#102331" stroke-width="3" stroke-linecap="round"/><g fill="#fff"><circle cx="18" cy="40" r="1.8"/><circle cx="24" cy="46" r="1.8"/><circle cx="42" cy="42" r="1.8"/><circle cx="47" cy="47" r="1.8"/></g><path d="M32 6v6" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/></svg>`,
+  egg: `<svg viewBox="0 0 64 64"><path d="M32 6c12 0 20 18 20 30a20 20 0 0 1-40 0C12 24 20 6 32 6z" fill="#fff" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M12.4 32h39.2A20 20 0 0 1 12.4 32z" fill="#e2231a"/><path d="M32 6c12 0 20 18 20 30a20 20 0 0 1-40 0C12 24 20 6 32 6z" fill="none" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M12 32h40" stroke="#102331" stroke-width="3" stroke-linecap="round"/><path d="M22 18q3-6 8-7" fill="none" stroke="#e2231a" stroke-width="3" stroke-linecap="round" opacity=".5"/></svg>`,
+  fries: `<svg viewBox="0 0 64 64"><g fill="#ffd24a" stroke="#102331" stroke-width="3" stroke-linejoin="round"><rect x="18" y="8" width="6" height="26" rx="2" transform="rotate(-10 21 21)"/><rect x="29" y="5" width="6" height="28" rx="2"/><rect x="40" y="8" width="6" height="26" rx="2" transform="rotate(10 43 21)"/></g><path d="M12 26h40l-5 30H17z" fill="#e2231a" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M24 40q8 6 16 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
+  melon: `<svg viewBox="0 0 64 64"><path d="M6 22h52a26 26 0 0 1-52 0z" fill="#2bb673" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M11 22h42a21 21 0 0 1-42 0z" fill="#ff5d73"/><g fill="#102331"><ellipse cx="24" cy="30" rx="1.6" ry="2.6"/><ellipse cx="32" cy="35" rx="1.6" ry="2.6"/><ellipse cx="40" cy="30" rx="1.6" ry="2.6"/></g><path d="M6 22h52a26 26 0 0 1-52 0z" fill="none" stroke="#102331" stroke-width="3" stroke-linejoin="round"/></svg>`,
+  pill: `<svg viewBox="0 0 64 64"><g transform="rotate(-35 32 32)"><rect x="8" y="22" width="48" height="20" rx="10" fill="#fff" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M32 22h14a10 10 0 0 1 0 20H32z" fill="#2bb673" stroke="#102331" stroke-width="3" stroke-linejoin="round"/></g><path d="M50 8v6M47 11h6M10 50v6M7 53h6" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/></svg>`,
+  bulb: `<svg viewBox="0 0 64 64"><path d="M32 8a17 17 0 0 0-10 31v7h20v-7A17 17 0 0 0 32 8z" fill="#ffd24a" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M24 52h16M26 58h12" stroke="#102331" stroke-width="3" stroke-linecap="round"/><path d="M28 30l4 6 4-6" fill="none" stroke="#102331" stroke-width="3" stroke-linecap="round"/><path d="M6 20l5 2M58 20l-5 2M32 0v3" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/></svg>`,
   heart: `<svg viewBox="0 0 64 64"><path d="M32 54C14 41 7 31 9 21c2-9 13-12 19-5l4 5 4-5c6-7 17-4 19 5 2 10-5 20-23 33z" fill="#ff6b6b" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M18 22c1-4 5-6 8-4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M52 8v8M48 12h8M8 46v6M5 49h6" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/></svg>`,
   star: `<svg viewBox="0 0 64 64"><path d="M32 6l7.6 16.4L57 24.6 44 37l3.4 17.8L32 46l-15.4 8.8L20 37 7 24.6l17.4-2.2z" fill="#ffc93c" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="32" r="2.4" fill="#102331"/><circle cx="38" cy="32" r="2.4" fill="#102331"/><path d="M28 39q4 3 8 0" fill="none" stroke="#102331" stroke-width="2.4" stroke-linecap="round"/><path d="M54 50v6M51 53h6" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/></svg>`,
   bolt: `<svg viewBox="0 0 64 64"><path d="M36 4L12 36h16l-6 24 28-34H34z" fill="#8b5cf6" stroke="#102331" stroke-width="3" stroke-linejoin="round"/><path d="M50 10l4-4M54 18h6M8 48l-4 4" stroke="#ff6b6b" stroke-width="3" stroke-linecap="round"/></svg>`,
   cross: `<svg viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="14" fill="#2bb673" stroke="#102331" stroke-width="3"/><path d="M32 20v24M20 32h24" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M54 4v6M51 7h6" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/></svg>`
 };
-const doodle = (t) => DOODLE[/私心/.test(t) ? 'heart' : /勇者/.test(t) ? 'bolt' : /必買/.test(t) ? 'cross' : 'star'];
+const doodle = (t, d) => DOODLE[d] || DOODLE[/私心/.test(t) ? 'heart' : /勇者/.test(t) ? 'bolt' : /必買/.test(t) ? 'cross' : 'star'];
+document.querySelectorAll('.hdood,.sdood').forEach(e => e.innerHTML = DOODLE[e.dataset.d]);
 const card = (item) => {
   const el = document.createElement('article');
   el.className = 'card' + (item.feat ? ' feat' : '');
@@ -537,7 +556,7 @@ const card = (item) => {
       <div class="cap"></div>
       ${n > 1 ? `<div class="dots">${item.images.map((im, i) => `<button class="dot" data-i="${i}" aria-label="第 ${i + 1} 張：${esc(im.label)}" aria-current="${i === 0}"></button>`).join('')}</div>` : ''}
     </div>
-    ${hot ? `<span class="doodle" aria-hidden="true">${doodle(hot.t)}</span>` : ''}
+    ${hot || item.d ? `<span class="doodle" aria-hidden="true">${doodle(hot?.t || '', item.d)}</span>` : ''}
     <div class="body">
       ${item.tags?.length ? `<div class="tags">${item.tags.map(t => `<span class="tag${t.hot ? ' hot' : ''}">${esc(t.t)}</span>`).join('')}</div>` : ''}
       <h3>${esc(item.brand)} ${esc(item.name)}${item.sub ? `<span>${esc(item.sub)}</span>` : ''}</h3>
