@@ -116,12 +116,13 @@ main{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 6
 .chain{display:flex;align-items:center;gap:10px}
 .chain>span:last-child{color:var(--soft)}
 .chain>span:last-child b{color:var(--ink);font-weight:600}
+.sign{height:48px;width:auto;aspect-ratio:12/5;border-radius:8px;object-fit:cover;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 .logo{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px;border-radius:7px;color:#fff;font:800 18px/1 "Outfit",sans-serif;letter-spacing:-.01em;flex:none}
 .logo.coles{background:#e01a22;font-size:20px}
 .logo.woolies{background:#178841;font-size:17px}
 .logo svg{width:16px;height:16px}
 .shops small{flex:1 1 100%;font-size:13px;color:var(--faint)}
-@media(max-width:600px){.shops{font-size:14px;padding:12px 14px;gap:8px}.chain{flex:1 1 100%}.logo{height:26px;padding:0 9px;font-size:14px!important;width:8.4em;justify-content:center}.logo svg{width:13px;height:13px}}
+@media(max-width:600px){.shops{font-size:14px;padding:12px 14px;gap:8px}.chain{flex:1 1 100%}.sign{height:40px}.logo{height:26px;padding:0 9px;font-size:14px!important;width:8.4em;justify-content:center}.logo svg{width:13px;height:13px}}
 
 /* ---------- gifts empty state ---------- */
 .ghost{border:2px dashed var(--line);border-radius:22px;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--faint);background:var(--bg)}
@@ -259,8 +260,8 @@ footer{background:var(--sea);color:#cfe2ec;text-align:center;padding:28px 16px c
 <main>
   <section class="shops" aria-label="去哪買">
     <p><b>去哪買？</b>兩大超市 Coles、Woolworths 都有。大型店品項最齊；小型店多在市區或車站旁，營業時間長但零食比較少。</p>
-    <div class="chain"><span class="logo coles" role="img" aria-label="Coles">coles</span><span>大型 <b>Coles</b>・小型 <b>Coles Local</b></span></div>
-    <div class="chain"><span class="logo woolies" role="img" aria-label="Woolworths"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.2C6.6 1.4 3.5 1.8 2.4 4.2 1.3 6.8 2.6 11 5 13.6c1.1 1.2 2 1.2 3 .5 1 .7 1.9.7 3-.5 2.4-2.6 3.7-6.8 2.6-9.4C12.5 1.8 9.4 1.4 8 3.2Z" fill="#fff"/><path d="M8 3.4c.2-1.3 1-2.2 2.2-2.6" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>woolworths</span><span>大型 <b>Woolworths</b>・小型 <b>Woolworths Metro</b></span></div>
+    <div class="chain"><img class="sign" src="images/sign-coles.webp" alt="Coles 招牌"><span>大型 <b>Coles</b>・小型 <b>Coles Local</b></span></div>
+    <div class="chain"><img class="sign" src="images/sign-woolworths.webp" alt="Woolworths 招牌"><span>大型 <b>Woolworths</b>・小型 <b>Woolworths Metro</b></span></div>
     <small>每週三換特價，找 1/2 Price 標籤；購物袋要自備。</small>
   </section>
   <section class="panel" id="snacks" role="tabpanel" aria-labelledby="t-snacks">
