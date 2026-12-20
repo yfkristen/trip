@@ -319,8 +319,8 @@ const EXTS = ['jpg','webp','png','jpeg','JPG','JPEG','PNG'];
 const SNACKS = [
   { brand:'Darrell Lea', name:'巧克力磚系列', c:'#c2185b',
     tags:[{t:'私心最愛',hot:true},{t:'很甜'}],
-    images:[{id:'IMG_0535',label:'系列圖'},{id:'IMG_0536',label:'Cookies & Cream White Chocolate'},{id:'IMG_0543',label:'Bullets Raspberry White Chocolate'}],
-    desc:'很喜歡的系列，最喜歡的是這兩個～但口味有時會換，可依個人喜好。',
+    images:[{id:'IMG_0535',label:'系列圖'},{id:'IMG_0536',label:'Cookies & Cream White Chocolate'},{id:'IMG_0543',label:'Bullets Raspberry White Chocolate'},{id:'cadbury-bars',label:'其他片裝：Cadbury Dairy Milk 系列'},{id:'mms-bars',label:'其他片裝：M&M\'s 巧克力片',full:true}],
+    desc:['很喜歡的系列，最喜歡的是這兩個～但口味有時會換，可依個人喜好。','其實有好多片裝巧克力～口味不太一樣，但 Darrell 依然是最棒的～其他都是第二名以後'],
     note:{text:'很甜但很快樂'} },
   { brand:"Arnott's", name:'Monte Carlo / Assorted Creams', c:'#b3122e',
     tags:[{t:'草莓口味推'}],
@@ -355,6 +355,18 @@ const SNACKS = [
     tags:[{t:'會一直吃'}],
     images:[{id:'IMG_0554',label:'160g 袋裝'}],
     desc:'也是包餡巧克力，其實這類零食都好像～但就是會不知不覺一直吃⋯（也是電影院常見零食）' },
+  { brand:"M&M's", name:'椰子口味', sub:'Coconut Flavour · Inspired by Bounty', c:'#1a8fd6',
+    tags:[{t:'私心置入',hot:true},{t:'會上癮'},{t:'要靠緣分'}],
+    images:[{id:'mms-coconut',label:'160g 藍色袋裝'}],
+    desc:'小顆的 M&M\'s 澳洲有椰子口味的，那個真的好好吃！！會上癮（可是找它要緣分～是藍色包裝）' },
+  { brand:"Arnott's", name:'Tim Tam', sub:'巧克力夾心餅乾', c:'#6b3a1e',
+    tags:[{t:'經典'}],
+    images:[{id:'timtam',label:'Original、Chewy Caramel、Latte、Double Coat 等口味',full:true}],
+    desc:'比起其他零食它沒有閃光點！但又好像要放一下( ᐛ )～也是 Arnott\'s 家的 XD' },
+  { brand:'Kinder', name:'健達出奇蛋', sub:'Kinder Surprise', c:'#e2231a',
+    tags:[{t:'經典回味'}],
+    images:[{id:'kinder-surprise',label:'經典版（沒有剖兩半）'}],
+    desc:'想回味最經典的健達出奇蛋（就是有食安 issue 的那個版本，沒有剖兩半）也可以在澳洲吃吃' },
 ];
 
 /* 見仁見智篇：口味很挑人，但人生至少吃一次 */
@@ -434,7 +446,7 @@ const card = (item) => {
     <div class="body">
       ${item.tags?.length ? `<div class="tags">${item.tags.map(t => `<span class="tag${t.hot ? ' hot' : ''}">${esc(t.t)}</span>`).join('')}</div>` : ''}
       <h3>${esc(item.brand)} ${esc(item.name)}${item.sub ? `<span>${esc(item.sub)}</span>` : ''}</h3>
-      <p class="desc">${esc(item.desc)}</p>
+      ${[].concat(item.desc).map(d => `<p class="desc">${esc(d)}</p>`).join('')}
       ${item.note ? `<div class="note${item.note.warn ? ' warn' : ''}">${item.note.warn ? '<strong>注意</strong>' : ''}${esc(item.note.text)}</div>` : ''}
     </div>`;
   const slides = $('.slides', el), cap = $('.cap', el);
