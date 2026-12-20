@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>雪梨攻略</title>
-<meta name="claude:search" content="雪梨旅遊攻略單頁：私心推薦的澳洲超市零食清單與熱門伴手禮整理。上方是雪梨港灣歌劇院與港灣大橋的插畫，下方以分頁切換零食與伴手禮，每張卡片有包裝色塊或商品照片、品牌、描述與註記。類似旅遊部落格的購物清單或必買清單。">
+<meta name="claude:search" content="雪梨旅遊攻略單頁：私心推薦的澳洲超市零食清單與熱門伴手禮整理，並介紹 Coles 與 Woolworths 兩大超市的店型。上方是雪梨港灣歌劇院與港灣大橋的插畫，下方以分頁切換零食與伴手禮，每張卡片有包裝色塊或商品照片、品牌、描述與註記。類似旅遊部落格的購物清單或必買清單。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
@@ -101,6 +101,25 @@ main{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 6
 .note{margin-top:auto;padding:12px 14px;border-radius:14px;background:var(--note);color:var(--note-ink);font-size:15px;line-height:1.6}
 .note.warn{background:var(--warn);color:var(--warn-ink)}
 .note strong{display:block;font-size:13px;margin-bottom:2px}
+
+
+/* ---------- where to buy ---------- */
+.shops{margin-bottom:clamp(32px,5vw,56px)}
+.shops h2{margin:0 0 6px;font:900 clamp(24px,3.4vw,32px)/1.2 "Noto Sans TC",sans-serif}
+.shops>p{margin:0 0 18px;color:var(--soft);max-width:44em}
+.chains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.chain{background:var(--sea-2);border-radius:18px;padding:18px 20px}
+.chain h3{margin:0;font:800 24px/1.2 "Outfit",sans-serif;color:var(--b)}
+.chain h3 small{font:500 14px "Noto Sans TC",sans-serif;color:var(--soft);margin-left:8px}
+.chain ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.chain li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;font-size:15px;line-height:1.55}
+.chain li b{font-family:"Outfit",sans-serif;color:var(--ink)}
+.chain li span{color:var(--soft)}
+.chain li.x b{color:var(--faint);text-decoration:line-through}
+.tips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.tips li{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.tips li b{color:var(--ink)}
+@media(max-width:600px){.chain{padding:14px 16px}.chain li{grid-template-columns:1fr;gap:0}.chain h3{font-size:20px}.shops>p{font-size:14px}}
 
 /* ---------- gifts empty state ---------- */
 .ghost{border:2px dashed var(--line);border-radius:22px;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--faint);background:var(--bg)}
@@ -235,6 +254,32 @@ footer{background:var(--sea);color:#cfe2ec;text-align:center;padding:28px 16px c
 </nav>
 
 <main>
+  <section class="shops" aria-labelledby="shops-h">
+    <h2 id="shops-h">去哪買：Coles &amp; Woolworths</h2>
+    <p>澳洲兩大連鎖超市，下面的零食兩間幾乎都買得到（Coles 自有品牌像 Lamington Fingers 就只有 Coles 有）。兩間都有不同店型，大小和品項差很多：</p>
+    <div class="chains">
+      <div class="chain" style="--b:#e01a22">
+        <h3>Coles<small>紅色招牌</small></h3>
+        <ul>
+          <li><b>Coles</b><span>標準大型超市，品項最齊，購物中心裡常見。大包裝、多入盒裝來這找。</span></li>
+          <li><b>Coles Local</b><span>城市社區型小店，偏熟食、生鮮和精緻食品，零食品項比較少。</span></li>
+          <li class="x"><b>Coles Express</b><span>以前加油站的便利店，現在已改名 Reddy Express，不是 Coles 超市，別跑錯。</span></li>
+        </ul>
+      </div>
+      <div class="chain" style="--b:#178841">
+        <h3>Woolworths<small>綠色招牌，當地人叫 Woolies</small></h3>
+        <ul>
+          <li><b>Woolworths</b><span>標準大型超市，品項最齊，跟 Coles 一樣適合一次買齊。</span></li>
+          <li><b>Woolworths Metro</b><span>市中心、車站附近的小型店，營業時間長、方便補貨，但品項少、價格可能略高。</span></li>
+        </ul>
+      </div>
+    </div>
+    <ul class="tips">
+      <li><b>每週三</b>換新一週特價，找黃色 1/2 Price 標籤</li>
+      <li><b>購物袋要錢</b>，記得自備</li>
+      <li><b>想一次買齊</b>就去大型店，小店常缺貨</li>
+    </ul>
+  </section>
   <section class="panel" id="snacks" role="tabpanel" aria-labelledby="t-snacks">
     <div class="lede">
       <h2>私心推薦零食</h2>
