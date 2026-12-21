@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#e6f4fb"/>
+<path d="M0 470q100-30 200 0t200 0t200 0t200 0V600H0z" fill="#bfe3f2"/>
+<g fill="#cde9f5"><circle cx="70" cy="80" r="7"/><circle cx="735" cy="70" r="9"/><circle cx="745" cy="400" r="6"/><circle cx="55" cy="380" r="8"/></g>
+<text x="400" y="100" text-anchor="middle" font-family="Fredoka,Outfit,sans-serif" font-weight="700" font-size="58" fill="#0f4c6e">Fish &amp; Chips</text>
+<path d="M290 122q55 14 110 0t110 0" fill="none" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round"/>
+<g stroke="#102331" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+ <!-- paper tray -->
+ <path d="M120 300h560l-50 200a20 20 0 0 1-19 15H189a20 20 0 0 1-19-15z" fill="#fffdf6"/>
+ <g stroke="#d9d2c0" stroke-width="4"><path d="M190 350h420M200 390h400M210 430h380M220 470h360"/></g>
+ <!-- chips -->
+ <g fill="#ffd24a">
+  <rect x="455" y="190" width="24" height="130" rx="6" transform="rotate(-14 467 255)"/>
+  <rect x="490" y="175" width="24" height="145" rx="6" transform="rotate(-4 502 247)"/>
+  <rect x="525" y="180" width="24" height="140" rx="6" transform="rotate(8 537 250)"/>
+  <rect x="560" y="195" width="24" height="125" rx="6" transform="rotate(16 572 257)"/>
+  <rect x="595" y="215" width="24" height="105" rx="6" transform="rotate(24 607 267)"/>
+ </g>
+ <!-- fish 1 -->
+ <g transform="rotate(-8 300 270)">
+  <path d="M150 270q60-70 200-50q50 8 70 50q-20 42-70 50q-140 20-200-50z" fill="#f0a540"/>
+  <path d="M175 262q15-12 30 0M215 250q15-12 30 0M260 246q15-12 30 0M305 248q15-12 30 0M230 290q15-12 30 0M280 292q15-12 30 0" fill="none" stroke="#c97a1e" stroke-width="4"/>
+ </g>
+ <!-- fish 2 -->
+ <g transform="rotate(6 330 330)">
+  <path d="M190 330q50-55 170-40q45 6 60 40q-15 34-60 40q-120 15-170-40z" fill="#f6b44d"/>
+  <path d="M220 325q14-10 28 0M265 315q14-10 28 0M310 314q14-10 28 0M285 345q14-10 28 0" fill="none" stroke="#c97a1e" stroke-width="4"/>
+ </g>
+ <!-- lemon -->
+ <path d="M600 330a55 55 0 0 1-110 0z" fill="#fff36b"/>
+ <path d="M545 330v-0M545 332l-30 40M545 332l30 40M545 332v52" fill="none" stroke="#e8c820" stroke-width="4"/>
+ <!-- tartare cup -->
+ <path d="M630 400h90l-10 70h-70z" fill="#fff"/>
+ <ellipse cx="675" cy="400" rx="45" ry="12" fill="#f3f0e0"/>
+ <g fill="#7cc36a" stroke="none"><circle cx="662" cy="398" r="4"/><circle cx="684" cy="402" r="3.5"/><circle cx="676" cy="395" r="3"/></g>
+</g>
+<!-- fish friend -->
+<g transform="translate(95 170)" stroke="#102331" stroke-width="4" stroke-linejoin="round">
+ <path d="M0 30q30-34 70-20q12 4 18 20q-6 16-18 20q-40 14-70-20z" fill="#9ed0ee"/>
+ <path d="M86 30l22-20v40z" fill="#9ed0ee"/>
+ <circle cx="22" cy="24" r="4" fill="#102331" stroke="none"/>
+</g>
+<text x="700" y="560" text-anchor="end" font-family="Fredoka,Outfit,sans-serif" font-weight="600" font-size="26" fill="#0f4c6e">Barramundi ♡</text>
+</svg>
