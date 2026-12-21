@@ -671,7 +671,7 @@ const card = (item) => {
   };
   [...slides.children].forEach((s, i) => {
     fill(s, item, item.images[i]);
-    s.addEventListener('click', () => LB.open(item, i));
+    s.addEventListener('click', () => { LB.open(item, i); T('photo'); T('p-' + item.images[0].id); });
   });
   dots.forEach((d, i) => d.addEventListener('click', () => slides.scrollTo({ left: slides.clientWidth * i, behavior: 'smooth' })));
   slides.addEventListener('scroll', () => {
@@ -731,6 +731,22 @@ tabs.forEach((t, i) => {
 });
 addEventListener('hashchange', fromHash);
 fromHash();
+
+/* 瀏覽統計：只在 GitHub Pages 上記錄（網址加 ?me 打開一次＝這台裝置不再記錄）。查詢方式見 stats.mjs */
+const T = (() => {
+  const NS = 'yfkristen-trip-sydney';
+  let off = !/github\.io$/.test(location.hostname);
+  try {
+    if (/[?&]me\b/.test(location.search)) localStorage.setItem('notrack', '1');
+    off ||= localStorage.getItem('notrack') === '1';
+  } catch {}
+  const hit = k => { if (!off) fetch(`https://abacus.jasoncameron.dev/hit/${NS}/${k}`, { keepalive: true }).catch(() => {}); };
+  hit('open');
+  hit(matchMedia('(pointer:coarse)').matches ? 'open-m' : 'open-d');
+  try { if (!off && !localStorage.getItem('seen')) { localStorage.setItem('seen', '1'); hit('visitor'); } } catch {}
+  return hit;
+})();
+tabs.forEach((t, i) => t.addEventListener('click', () => T('tab-' + HASH[i].slice(1))));
 
 /* lightbox */
 const LB = (() => {
