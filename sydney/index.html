@@ -277,7 +277,8 @@ html body .scene{height:min(29.17vw,460px);margin-top:clamp(4px,1vw,12px)}
 .mur{position:relative;margin:16px 0 10px 6px;padding:14px 14px 9px;border:2px dashed light-dark(#f19bb8,#b9607f);border-radius:4px 16px 16px 16px;background:light-dark(#fff0f5,#3a2530);color:light-dark(#b8466e,#f3b3c9);font-size:.92em;line-height:1.6;transform:rotate(-1.2deg)}
 .mur b{position:absolute;top:-11px;left:10px;padding:0 8px;border-radius:99px;background:light-dark(#f7a8c3,#b9607f);color:#fff;font:600 11px/18px "Fredoka",sans-serif;letter-spacing:.04em}
 .mur b::after{content:" 💭"}
-.desc:has(+.mur){margin-bottom:0}
+.aside{display:block;width:fit-content;margin:6px 0 2px;padding:1px 10px 2px 8px;border-left:3px solid light-dark(#f7a8c3,#b9607f);color:light-dark(#c0507a,#f3b3c9);font-size:.86em;line-height:1.55;}
+.aside::before{content:"小聲說｜";font-weight:600;opacity:.8}
 </style>
 </head>
 <body>
@@ -561,9 +562,8 @@ const MISC = [
           '☕ Magic｜墨爾本來的隱藏版，濃度介於 Flat White 跟 Piccolo 中間，喜歡濃一點的可以試試',
           '🍵 Chai Latte｜通常是加肉桂、薑等香料再加牛奶，喝起來像香料奶茶，在澳洲咖啡店超常見～不喝咖啡的人可以點這個',
           '☕ Iced Coffee｜注意！澳洲的冰咖啡常常會加冰淇淋和鮮奶油，比較像甜點～想喝一般冰咖啡要點 Iced Latte',
-           '🧊 Cold Brew｜跟美式相比比較酸、偏中性一點，而且比較順口～不想喝甜的又覺得美式太苦可以嘗試這個，我的愛',
-           {on:'Cold Brew', mur:'這是應 Kyle 要求置入的(˘•~•˘)，但它明明台灣也有所以我原本沒++'},
-           'ps 澳洲牛奶太便宜了～所以有些地方加的話不用錢～然後你就會發現為什麼有些店只賣紅茶(｡ì _ í｡) 如果要奶茶就要點紅茶＋牛奶'],
+          {t:'🧊 Cold Brew｜跟美式相比比較酸、偏中性一點，而且比較順口～不想喝甜的又覺得美式太苦可以嘗試這個，我的愛', aside:'這是應 Kyle 要求置入的(˘•~•˘)，但它明明台灣也有所以我原本沒++'},
+          {label:'ps', mur:'澳洲牛奶太便宜了～所以有些地方加的話不用錢～然後你就會發現為什麼有些店只賣紅茶(｡ì _ í｡) 如果要奶茶就要點紅茶＋牛奶'}],
     note:{text:'可以選：一般牛奶 Full Cream、低脂 Skim，也有燕麥奶 Oat、杏仁奶 Almond、豆奶 Soy～'} },
 ];
 
@@ -648,7 +648,7 @@ const card = (item) => {
     <div class="body">
       ${item.tags?.length ? `<div class="tags">${item.tags.map(t => `<span class="tag${t.hot ? ' hot' : ''}">${esc(t.t)}</span>`).join('')}</div>` : ''}
       <h3>${esc(item.brand)} ${esc(item.name)}${item.sub ? `<span>${esc(item.sub)}</span>` : ''}</h3>
-      ${[].concat(item.desc).map(d => d.mur ? `<p class="mur"><b>${d.on ? esc(d.on) + ' 的 ' : ''}murmur</b>${esc(d.mur)}</p>` : `<p class="desc">${esc(d)}</p>`).join('')}
+      ${[].concat(item.desc).map(d => d.mur ? `<p class="mur"><b>${esc(d.label || 'murmur')}</b>${esc(d.mur)}</p>` : d.aside ? `<p class="desc">${esc(d.t)}<span class="aside">${esc(d.aside)}</span></p>` : `<p class="desc">${esc(d)}</p>`).join('')}
       ${item.note ? `<div class="note${item.note.warn ? ' warn' : ''}">${item.note.warn ? '<strong>注意</strong>' : ''}${esc(item.note.text)}</div>` : ''}
     </div>`;
   const slides = $('.slides', el), cap = $('.cap', el);
