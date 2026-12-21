@@ -739,7 +739,13 @@ const T = (() => {
   const NS = 'yfkristen-trip-sydney';
   let off = !/github\.io$/.test(location.hostname);
   try {
-    if (/[?&]me\b/.test(location.search)) localStorage.setItem('notrack', '1');
+    if (/[?&]me\b/.test(location.search)) {
+      localStorage.setItem('notrack', '1');
+      const m = document.createElement('div');
+      m.textContent = '✓ 這台裝置已排除，之後不會被算進統計';
+      m.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;padding:10px 18px;border-radius:99px;background:#102331;color:#fff;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.25)';
+      document.body.appendChild(m); setTimeout(() => m.remove(), 5000);
+    }
     off ||= localStorage.getItem('notrack') === '1';
   } catch {}
   const hit = k => { if (!off) fetch(`https://abacus.jasoncameron.dev/hit/${NS}/${k}`, { keepalive: true }).catch(() => {}); };
