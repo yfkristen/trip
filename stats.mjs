@@ -7,7 +7,9 @@ const NS = 'yfkristen-trip-sydney', API = 'https://abacus.jasoncameron.dev/get/'
 const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
 const js = html.slice(html.indexOf('const SNACKS = ['), html.indexOf('const esc ='));
 const data = new Function(js + 'return {零食: SNACKS.concat(ODD), 在地美食: FOOD, 其他: CHEMIST.concat(MISC)};')();
-const get = async k => { try { const r = await (await fetch(API + k)).json(); return Math.max(0, r.value ?? 0); } catch { return '?'; } };
+// 擁有者自己看的次數（計數器只能加不能減，回報時扣掉）。2026-12-22：擁有者確認第一次的手機開啟是自己。
+const OWN = { open: 1, 'open-m': 1, visitor: 1, 'tab-snacks': 1, 'tab-food': 1, 'tab-chemist': 2 };
+const get = async k => { try { const r = await (await fetch(API + k)).json(); return Math.max(0, (r.value ?? 0) - (OWN[k] ?? 0)); } catch { return '?'; } };
 const rows = [['開啟次數', 'open'], ['  手機', 'open-m'], ['  電腦', 'open-d'], ['不同裝置數（約略人數）', 'visitor'],
   ['點「私心推薦零食」分頁', 'tab-snacks'], ['點「在地美食」分頁', 'tab-food'], ['點「其他」分頁', 'tab-chemist'], ['點開照片（總計）', 'photo']];
 for (const [name, k] of rows) console.log(name.padEnd(12, '　'), await get(k));
