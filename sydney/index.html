@@ -748,7 +748,13 @@ const T = (() => {
   } catch {}
   const hit = k => { if (!off) fetch(`https://abacus.jasoncameron.dev/hit/${NS}/${k}`, { keepalive: true }).catch(() => {}); };
   hit('open');
-  hit(matchMedia('(pointer:coarse)').matches ? 'open-m' : 'open-d');
+  const dev = matchMedia('(pointer:coarse)').matches ? 'm' : 'd';
+  hit('open-' + dev);
+  try { // 台灣時間的日期／小時：d-20261223、t-20261223-21-m
+    const q = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    const day = q.year + q.month + q.day;
+    hit('d-' + day); hit(`t-${day}-${q.hour}-${dev}`);
+  } catch {}
   try { if (!off && !localStorage.getItem('seen')) { localStorage.setItem('seen', '1'); hit('visitor'); } } catch {}
   return hit;
 })();
